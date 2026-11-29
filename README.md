@@ -3,6 +3,10 @@
 
 ## Fuzzy Entropy–Synergy Multi-Attribute Decision-Making III
 
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24664497.svg)](https://doi.org/10.5281/zenodo.24664497)
+
+
 **An interval-aware information-theoretic framework for advanced multicriteria decision analysis under uncertainty**
 
 ![Development Version](https://img.shields.io/badge/Version-2.0.0-blue)
