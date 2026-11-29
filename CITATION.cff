@@ -1,0 +1,57 @@
+
+cff-version: 1.2.0
+
+message: "If you use FES-MADM III in your research or applied work, please cite this computational framework."
+
+title: "FES-MADM III: An Interval-Aware Information-Theoretic Framework for Multicriteria Decision Analysis"
+
+type: software
+
+authors:
+  - family-names: "Kiratsoudis"
+    given-names: "Sideris"
+    affiliation: "Department of Physics, Democritus University of Thrace, Greece"
+
+version: "2.0.0"
+
+license: MIT
+
+repository-code: "https://github.com/skiratsoudis/FES-MADM-III"
+
+url: "https://github.com/skiratsoudis/FES-MADM-III"
+
+abstract: >-
+  Fuzzy Entropy–Synergy Multi-Attribute Decision-Making III
+  (FES-MADM III) is an interval-aware information-theoretic
+  framework for multicriteria decision analysis under uncertainty.
+  The framework integrates fuzzy alpha-cut interval propagation,
+  fixed-affine normalization, sharp marginal conditional-probability
+  bounds, bounded-simplex entropy certificates, integrated criterion
+  weighting, constrained operational representatives, and conservative
+  score and rank enclosures. The computational implementation
+  incorporates information-theoretic diagnostics, comparative MCDM
+  benchmarking, multidimensional sensitivity analysis, rank-reversal
+  experiments, and conditional Monte Carlo rank-acceptability assessment.
+  The repository provides executable R software, structured synthetic
+  scenario datasets, reference computational outputs, graphical
+  reproduction scripts, and methodological documentation, supporting
+  scientific transparency, reproducibility, and further research
+  in uncertainty-aware decision analytics.
+
+keywords:
+  - Multi-Criteria Decision-Making
+  - Multi-Attribute Decision-Making
+  - Information Theory
+  - Shannon Entropy
+  - Fuzzy Decision Analysis
+  - Interval Analysis
+  - Entropy Certificates
+  - Bounded Probability Simplex
+  - Uncertainty Quantification
+  - Robust Decision-Making
+  - Sensitivity Analysis
+  - Rank Acceptability
+  - Scenario Analysis
+  - Supplier Ranking
+  - Operational Research
+  - Computational Reproducibility
