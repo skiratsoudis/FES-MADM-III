@@ -29,11 +29,12 @@ The assessment considers 50 criterion-specific bounded probability simplexes acr
 
 | File | Description |
 | --- | --- |
-| `verify_entropy_bounds.py` | Executable verification script |
-| `solver_comparison_50_cases.csv` | Independent constrained optimization results |
-| `worked_example_vertex_verification.csv` | Exhaustive vertex enumeration results |
-| `verification_summary.txt` | Numerical verification summary |
-| `README.txt` | Computational reproduction instructions |
+| [verify_entropy_bounds.py](verify_entropy_bounds.py) | Executable verification script |
+| [verification_inputs.json](verification_inputs.json) | Self-contained numerical verification inputs |
+| [solver_comparison_50_cases.csv](solver_comparison_50_cases.csv) | Independent constrained optimization results |
+| [worked_example_vertex_verification.csv](worked_example_vertex_verification.csv) | Exhaustive vertex enumeration results |
+| [verification_summary.txt](verification_summary.txt) | Numerical verification summary |
+| [README.txt](README.txt) | Computational reproduction instructions |
 
 ## 4. Mathematical Interpretation
 
