@@ -1,4 +1,3 @@
-
 # FES-MADM III
 
 ## Fuzzy Entropy–Synergy Multi-Attribute Decision-Making III
@@ -180,6 +179,17 @@ FES-MADM-III/
 │   ├── Release_Notes.md
 │   └── README.md
 │
+├── verification/
+│   ├── verify_entropy_bounds.py
+│   ├── verification_inputs.json
+│   ├── solver_comparison_50_cases.csv
+│   ├── worked_example_vertex_verification.csv
+│   ├── verification_summary.txt
+│   ├── README.txt
+│   └── README.md
+│
+├── .gitignore
+├── CITATION.cff
 ├── LICENSE
 └── README.md
 ```
@@ -192,6 +202,7 @@ FES-MADM-III/
 | [data/](data/) | Structured scenario datasets and modeling parameters |
 | [results/](results/) | Reference numerical results and robustness analyses |
 | [docs/](docs/) | Scientific, methodological, and version-specific documentation |
+| [verification/](verification/) | Independent constrained optimization verification and reproducibility materials |
 
 ---
 
@@ -236,9 +247,8 @@ The analytical components include:
 - Mutual information.
 - Normalized mutual information (NMI).
 - Criterion diversification.
-- Integrated criterion importance.
+- Integrated Criteria Importance (ICI).
 - CES and ADI diagnostics.
-- Individual criterion contributions (ICI).
 
 These quantities characterize the relationship between criterion-level discriminatory information, integrated weighting, and aggregate decision outcomes.
 
@@ -435,13 +445,45 @@ The scenario-specific reference outputs provide a structured basis for compariso
 
 The computational materials support transparent scientific investigation and further development of information-theoretic multicriteria decision methodologies.
 
+### Independent Entropy-Bound Verification
+
+Supplementary computational verification is available in the [verification directory](verification/README.md).
+
+The assessment covers 50 criterion-specific bounded probability simplexes reconstructed from the reporting-precision supplementary inputs across five synthetic scenarios at alpha = 0.60. It comprises:
+
+- Sequential Least-Squares Programming (SLSQP) verification of the maximum Shannon entropy.
+- HiGHS linear programming verification of the chord-based lower entropy certificate.
+- Exhaustive vertex enumeration for the three-alternative worked example.
+
+The recorded numerical results show successful SLSQP convergence in all 50 cases and maximum absolute discrepancies in normalized entropy of 1.07 × 10⁻¹² and 3.33 × 10⁻¹⁶ for the maximum and lower certificate, respectively. Full results and the tested software environment are provided in [verification_summary.txt](verification/verification_summary.txt) and the associated CSV files.
+
+The verification package is self-contained and uses Python, NumPy, and SciPy. To reproduce the supplementary checks, execute the following commands from the repository root:
+
+```bash
+cd verification
+python -m pip install numpy scipy
+python verify_entropy_bounds.py
+```
+
+The script uses the included [verification_inputs.json](verification/verification_inputs.json); no Word manuscript or supplementary document is required. Detailed scope, dependencies, and reproduction instructions are provided in [README.txt](verification/README.txt).
+
+Verification of the linear lower certificate does not establish the exact global minimum of Shannon entropy for the general 40-alternative problems. The exhaustive minimum-entropy verification is limited to the small worked example. The numerical comparisons are performed in floating-point arithmetic and do not constitute directed-rounding interval certificates.
+
+These additional GitHub materials complement the FES-MADM III v2.0.0 archival release without modifying its mathematical formulation, core R implementation, reference datasets, or reported decision outcomes. They are maintained separately from the existing Zenodo archive.
+
 ---
 
 ## 13. Version History and Scientific Archiving
 
-### Version 2.0.0
+### Version 2.0.0 — Current Archival Release
 
 Major mathematical, scientific, and computational revision introducing the interval entropy certificate architecture, expanded uncertainty-aware ranking, comparative benchmarking, and multidimensional robustness assessment.
+
+**Version-specific archival DOI:**
+
+[10.5281/zenodo.24664497](https://doi.org/10.5281/zenodo.24664497)
+
+Supplementary entropy-bound verification materials are maintained separately in the [verification directory](verification/) of the GitHub repository.
 
 ### Version 1.0.1
 
@@ -451,15 +493,13 @@ Metadata synchronization and scientific archival release.
 
 Initial public computational reproducibility release.
 
-Detailed version information:
-
-[Release Notes](docs/Release_Notes.md)
-
 ### Historical Archival Record
 
-https://doi.org/10.5281/zenodo.19651093
+[10.5281/zenodo.19651093](https://doi.org/10.5281/zenodo.19651093)
 
-The version-specific DOI associated with Version 2.0.0 will be provided following archival of the revised computational package.
+### Release Documentation
+
+[Detailed Release Notes](docs/Release_Notes.md)
 
 ---
 
@@ -479,11 +519,17 @@ The framework contributes to the integration of fuzzy decision analysis, Shannon
 
 ## 15. Citation
 
-Researchers using the computational implementation, scenario datasets, or analytical outputs are encouraged to cite the corresponding version-specific archival record.
+Researchers using the FES-MADM III computational implementation, scenario datasets, or reference analytical outputs are encouraged to cite the version-specific archival record:
 
-Citation metadata will be synchronized with the permanent archival record of the revised computational release.
+**FES-MADM III — Version 2.0.0**
 
-Historical computational materials remain available through the earlier Zenodo archive.
+https://doi.org/10.5281/zenodo.24664497
+
+Software citation metadata are provided in the [CITATION.cff](CITATION.cff) file.
+
+Supplementary entropy-bound verification materials are available through the [verification directory](verification/) of this repository and should be referenced separately when used. For reproducible citation of the additional materials, use the relevant Git commit permalink.
+
+Historical computational materials remain available through the earlier Zenodo archival record.
 
 ---
 
