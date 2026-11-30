@@ -1,0 +1,6 @@
+Python 3.13.5; NumPy 2.3.5; SciPy 1.17.0
+SLSQP success: 50/50
+Maximum absolute normalized-entropy difference (SLSQP): 1.067146e-12
+Maximum absolute normalized-certificate difference (HiGHS): 3.330669e-16
+Maximum SLSQP feasibility residual: 1.110223e-15
+Maximum HiGHS feasibility residual: 4.440892e-16
