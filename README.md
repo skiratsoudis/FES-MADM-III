@@ -3,19 +3,34 @@
 ## Fuzzy Entropy–Synergy Multi-Attribute Decision-Making III
 
 
+**Original v2.0.0 archival DOI**
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24664497.svg)](https://doi.org/10.5281/zenodo.24664497)
 
 
 **An interval-aware information-theoretic framework for advanced multicriteria decision analysis under uncertainty**
 
-![Development Version](https://img.shields.io/badge/Version-2.0.0-blue)
+![Replication Package](https://img.shields.io/badge/Replication_package-2.1.0-blue)
 ![Language](https://img.shields.io/badge/Language-R-276DC3)
+![Python](https://img.shields.io/badge/Supplementary_analysis-Python-3776AB)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Research](https://img.shields.io/badge/Research-Information%20Theory-purple)
 ![Methodology](https://img.shields.io/badge/Methodology-Fuzzy%20MCDM-orange)
 ![Reproducibility](https://img.shields.io/badge/Research-Reproducibility-teal)
 
 **Department of Physics | Democritus University of Thrace (DUTH) | Greece**
+
+---
+
+## Supplementary Computational Package — Version 2.1.0
+
+[**Download the complete v2.1.0 replication package**](FESMADMIII_v2.1.0_Public.zip?raw=true)
+
+Version 2.1.0 supplies the additional synthetic experiments, complete numerical results, input workbooks, executable analysis and Figures 14–16 accompanying the manuscript. The package is self-contained and includes the original R implementation and S0–S4 reference materials under `original_R1/`.
+
+The existing repository directories retain the original R workflow. The standalone R plotting script reproduces all Figures 2–16. The additional analyses and their execution instructions are contained in the ZIP. Its extraction creates `FESMADMIII_v2.1.0_Public/`.
+
+The DOI above identifies the original v2.0.0 archive. It must not be interpreted as an archival identifier for the v2.1.0 supplementary package.
 
 ---
 
@@ -27,7 +42,7 @@ The framework integrates fuzzy input representation, interval probability modeli
 
 Its distinctive methodological contribution lies in extending conventional point-based multicriteria evaluation through the systematic integration of representative rankings, mathematical entropy certificates, conservative uncertainty enclosures, and information-theoretic diagnostics.
 
-FES-MADM III provides a comprehensive analytical environment for examining both decision outcomes and the informational mechanisms through which they are generated.
+FES-MADM III provides a comprehensive analytical environment for examining both decision outcomes and the informational mechanisms through which they are generated. The numerical study is methodological and uses synthetic supplier profiles; it does not establish empirical supplier quality or comparative selection accuracy.
 
 This repository contains the computational research package accompanying the scientific manuscript:
 
@@ -150,59 +165,19 @@ The application operates locally within RStudio and provides a computational env
 
 ## 4. Repository Architecture
 
-```text
-FES-MADM-III/
-│
-├── code/
-│   ├── FESMADMIII_App.R
-│   ├── FESMADMIII_Figures_Standalone.R
-│   └── README.md
-│
-├── data/
-│   ├── FESMADMIII_S0_INPUT.xlsx
-│   ├── FESMADMIII_S1_INPUT.xlsx
-│   ├── FESMADMIII_S2_INPUT.xlsx
-│   ├── FESMADMIII_S3_INPUT.xlsx
-│   ├── FESMADMIII_S4_INPUT.xlsx
-│   └── README.md
-│
-├── results/
-│   ├── FESMADMIII_S0_Results.xlsx
-│   ├── FESMADMIII_S1_Results.xlsx
-│   ├── FESMADMIII_S2_Results.xlsx
-│   ├── FESMADMIII_S3_Results.xlsx
-│   ├── FESMADMIII_S4_Results.xlsx
-│   └── README.md
-│
-├── docs/
-│   ├── Methodology_Summary.md
-│   ├── Release_Notes.md
-│   └── README.md
-│
-├── verification/
-│   ├── verify_entropy_bounds.py
-│   ├── verification_inputs.json
-│   ├── solver_comparison_50_cases.csv
-│   ├── worked_example_vertex_verification.csv
-│   ├── verification_summary.txt
-│   ├── README.txt
-│   └── README.md
-│
-├── .gitignore
-├── CITATION.cff
-├── LICENSE
-└── README.md
-```
+The original R implementation, reference inputs and numerical outputs remain in the directories below. The supplementary ZIP provides a separate, self-contained execution environment for the additional experiments.
+
 
 ### Repository Navigation
 
-| Directory | Description |
+| Location | Description |
 | --- | --- |
 | [code/](code/) | Executable computational implementation and user guide |
 | [data/](data/) | Structured scenario datasets and modeling parameters |
 | [results/](results/) | Reference numerical results and robustness analyses |
 | [docs/](docs/) | Scientific, methodological, and version-specific documentation |
 | [verification/](verification/) | Independent constrained optimization verification and reproducibility materials |
+| [FESMADMIII_v2.1.0_Public.zip](FESMADMIII_v2.1.0_Public.zip?raw=true) | Complete v2.1.0 computational package, including the original implementation and additional experiments |
 
 ---
 
@@ -233,6 +208,25 @@ The reference numerical study employs a controlled multi-scenario experimental a
 | S4 | Budget Tightening |
 
 The controlled synthetic scenario architecture facilitates systematic methodological investigation, transparent comparison of alternative specifications, and reproducible assessment under different hypothetical operating conditions.
+
+---
+
+### Additional Synthetic Experiments
+
+| Experiment | Specification and principal result |
+| --- | --- |
+| Affine-anchor sensitivity | Nine coverage/padding settings; six of eight alternatives to (2, 0.10) select S32 in S2, while all nine retain S21 in the other original scenarios |
+| Independently assigned disruptions | 100 cases with independent criterion–supplier severities and radius multipliers, generated without baseline-strength assignment; S21 leads 96 cases and S32 four |
+| Original random-weight reference | 1,000 Dirichlet weight vectors per scenario; median Spearman agreement 0.9560–0.9618 |
+| Conflicting-criterion benchmark | Twenty forty-supplier cases with five complementary criterion pairs, all eight comparators and 1,000 reference weight vectors per case; pooled median random-weight agreement 0.0623 |
+| Point-selection consequences | The interval representative and matched crisp core select different first-ranked suppliers in two conflicting-criterion cases |
+| Criterion decomposition | Signed S21–S32 contributions and the amplification or suppression of declared importance, including X5 |
+| Scenario construction | Disclosed original centre transformations, common severity values and radius factors; the historical generation seed and contemporaneous design rationale are not documented |
+| Decision consequences | An explicit sufficient-certification policy and a feasible underlying S2 realization reversing the representative ordering |
+
+The original shifted-ratio experiments select S32 in 35 runs and S04 in five; S21 leads none of the forty runs. High concordance on the aligned original criteria is interpreted against the random-weight reference rather than as evidence of superiority. The independent disruptions remain synthetic stress experiments, and the conflicting benchmark tests sensitivity to criterion conflict and aggregation conventions.
+
+The package README documents distributions, retained PCG64 seeds, anchor construction and random-stream order. No additional case is filtered to obtain a preferred leader or correlation. Twenty conflicting cases and the first four independent-disruption cases are supplied as application-compatible workbooks; all 100 independent cases are reproducible from the disclosed seed. `docs/Experiment_Map.md` inside the package maps analyses to manuscript locations and output files.
 
 ---
 
@@ -357,48 +351,60 @@ Detailed instructions:
 
 ---
 
+### Additional Experiments — Python Workflow
+
+Download and extract [FESMADMIII_v2.1.0_Public.zip](FESMADMIII_v2.1.0_Public.zip?raw=true). From the extracted `FESMADMIII_v2.1.0_Public` directory, using Python 3.12, execute:
+
+```bash
+python -m pip install -r requirements.txt
+python code/fes_r2_analysis.py --source original_R1 --output results
+python code/generate_recovered_originals.py
+python code/export_workbooks.py --results results
+python code/reproduce_figures.py --results results --output figures
+```
+
+These commands reproduce the additional numerical analyses, reconstruct the disclosed original scenario rules, regenerate the Excel workbooks from typed numerical records and reproduce Figures 14–16. R is not required for this workflow. The original R application can load the supplied workbooks in `results/App_Compatible_Inputs/`; its mathematical implementation and original reference data are retained in `original_R1/`.
+
+The package README also documents optional R utilities for Excel export and comparison-only copies of the original inputs. Dependency versions are recorded in `requirements.txt` and `environment_versions.json`.
+
+---
+
 ## 10. Standalone Graphical Reproduction
 
-The repository includes an independent graphical reproduction script:
+The complete script `code/FESMADMIII_Figures_Standalone.R` reproduces **Figures 2–16** using standard R, version 4.0 or later. No additional packages, input workbooks, Python or network connection are required. The same script is included under `code/` and `original_R1/code/` in the supplementary ZIP. Figure 1 is the separate methodological workflow diagram.
 
-`code/FESMADMIII_Figures_Standalone.R`
+| Figures | Content |
+| --- | --- |
+| 2–13 | Original score, weight, diagnostic, sensitivity, comparator and uncertainty plots |
+| 14 | Affine-anchor sensitivity of the signed S2 score gap |
+| 15 | S21–S32 criterion contributions and X5 integrated weights |
+| 16 | Random-weight reference distributions and conflicting-case comparator agreement |
 
-This module reproduces Figures 2–13 of the associated scientific manuscript using embedded numerical series corresponding to the reported computational results.
+### Display in RStudio
 
-### Execute in RStudio
-
-```r
-source(
-  "code/FESMADMIII_Figures_Standalone.R",
-  encoding = "UTF-8"
-)
-```
-
-### Display an Individual Figure
+Open the complete R script and click **Source**. All fifteen figures are drawn in the **Plots** pane, with progress shown in the console. The last displayed image is Figure 16; use the Plots Back/Forward arrows for the preceding images. The equivalent source command is:
 
 ```r
-fes_plot(10)
+source("code/FESMADMIII_Figures_Standalone.R", encoding="UTF-8")
 ```
 
-### Export All Supported Figures
+Use `fes_plot(14)` for an individual figure, or `fes_show_all()` to display the series again. `fes_plot()` previews Figure 2. To import the functions without previews, set `options(fes.figures.display_on_source=FALSE)` before Source.
+
+### Export All Fifteen Figures
 
 ```r
-fes_plot(
-  2:13,
-  directory = "fes_figures",
-  format = "pdf"
-)
+fes_export(directory="fes_figures_2_16", format="pdf")
 ```
 
-Supported graphical formats:
+This writes **15 PDF files**, showing progress and the absolute output path. `fes_export(format="all", dpi=300)` writes **45 files**: fifteen PDF, fifteen PNG and fifteen SVG exports. For 600-dpi PNGs, use `fes_export(format="png", dpi=600)`. SVG requires Cairo support.
 
-- PDF
-- PNG
-- SVG
+### Command-Line Export
 
-The standalone implementation requires Base R version 4.0 or later.
+```bash
+Rscript code/FESMADMIII_Figures_Standalone.R fes_figures_2_16 pdf
+```
 
-Graphical reproduction and independent numerical recomputation are maintained as distinct computational processes.
+All plotted numerical series are embedded. Figure 16 includes all 5,000 original-scenario and 20,000 conflicting-case random-weight observations, stored losslessly in compact form. The script renders study results; model execution is provided by the corresponding computational workflows. `code/reproduce_figures.py` in the supplementary package remains an alternative for Figures 14–16.
 
 ---
 
@@ -469,13 +475,21 @@ The script uses the included [verification_inputs.json](verification/verificatio
 
 Verification of the linear lower certificate does not establish the exact global minimum of Shannon entropy for the general 40-alternative problems. The exhaustive minimum-entropy verification is limited to the small worked example. The numerical comparisons are performed in floating-point arithmetic and do not constitute directed-rounding interval certificates.
 
-These additional GitHub materials complement the FES-MADM III v2.0.0 archival release without modifying its mathematical formulation, core R implementation, reference datasets, or reported decision outcomes. They are maintained separately from the existing Zenodo archive.
+The verification materials complement the original v2.0.0 archive and are also included under `original_R1/verification/` in the v2.1.0 supplementary package. The v2.0.0 DOI identifies the original archival release.
+
+The study uses synthetic data, assumed weights and radii, and constructed scenario magnitudes. No practitioner or out-of-sample validation is available. Deterministic outer bounds can be conservative; overlap alone proves neither reversibility nor joint attainability of the enclosed ranks. Monte Carlo rank frequencies depend on the stipulated sampling law and are not empirical supplier-success probabilities or fuzzy membership grades.
 
 ---
 
 ## 13. Version History and Scientific Archiving
 
-### Version 2.0.0 — Current Archival Release
+### Version 2.1.0 — Supplementary Synthetic Experiments
+
+The [complete computational package](FESMADMIII_v2.1.0_Public.zip?raw=true) adds affine-anchor sensitivity, independent disruptions, conflicting-criterion and random-weight benchmarks, disclosed original scenario rules, S21–S32 decomposition, weight analysis, decision examples and Figures 14–16. It retains the original mathematical implementation and reference numerical data and includes a standalone R script covering Figures 2–16. Its own README, experiment map and release notes are included in the ZIP.
+
+The existing v2.0.0 DOI does not identify this supplementary package. Until a version-specific archival identifier is assigned, the uploaded package is identified by [commit 4bbffce](https://github.com/skiratsoudis/FES-MADM-III/commit/4bbffce96a3e8f37ada60d821700614873961e66).
+
+### Version 2.0.0 — Original Archival Release
 
 Major mathematical, scientific, and computational revision introducing the interval entropy certificate architecture, expanded uncertainty-aware ranking, comparative benchmarking, and multidimensional robustness assessment.
 
@@ -483,7 +497,7 @@ Major mathematical, scientific, and computational revision introducing the inter
 
 [10.5281/zenodo.24664497](https://doi.org/10.5281/zenodo.24664497)
 
-Supplementary entropy-bound verification materials are maintained separately in the [verification directory](verification/) of the GitHub repository.
+Supplementary entropy-bound verification materials are available in the [verification directory](verification/) and in the v2.1.0 package.
 
 ### Version 1.0.1
 
@@ -519,17 +533,17 @@ The framework contributes to the integration of fuzzy decision analysis, Shannon
 
 ## 15. Citation
 
-Researchers using the FES-MADM III computational implementation, scenario datasets, or reference analytical outputs are encouraged to cite the version-specific archival record:
+Cite the computational version used in the analysis.
 
-**FES-MADM III — Version 2.0.0**
+**Original implementation and reference numerical materials — version 2.0.0:**
 
-https://doi.org/10.5281/zenodo.24664497
+[10.5281/zenodo.24664497](https://doi.org/10.5281/zenodo.24664497)
 
-Software citation metadata are provided in the [CITATION.cff](CITATION.cff) file.
+**Additional synthetic experiments — version 2.1.0:**
 
-Supplementary entropy-bound verification materials are available through the [verification directory](verification/) of this repository and should be referenced separately when used. For reproducible citation of the additional materials, use the relevant Git commit permalink.
+Use the version-specific archival identifier once assigned. Until then, identify [commit 4bbffce](https://github.com/skiratsoudis/FES-MADM-III/commit/4bbffce96a3e8f37ada60d821700614873961e66), which contains [FESMADMIII_v2.1.0_Public.zip](FESMADMIII_v2.1.0_Public.zip). The original DOI must not be used to imply that the additional package is contained in the v2.0.0 archive. Software citation metadata for the additional package are included in its `CITATION.cff`.
 
-Historical computational materials remain available through the earlier Zenodo archival record.
+When using the entropy-bound verification materials, identify the computational version or commit containing those files. Historical releases remain available to preserve reproducible attribution.
 
 ---
 
