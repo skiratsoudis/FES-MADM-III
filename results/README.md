@@ -7,7 +7,7 @@ This directory contains the reference computational outputs supporting the revis
 
 **Scenario-based supplier ranking with interval entropy certificates: the FES-MADM III framework**
 
-The results document the numerical behavior of the revised framework across five synthetic scenarios, incorporating interval-aware evaluation, entropy-based weighting, supplier ranking, comparative benchmarking, sensitivity analysis, and conditional robustness assessment.
+The results document the numerical behavior of the revised framework across five synthetic scenarios, incorporating interval-aware evaluation, entropy-based weighting, supplier ranking, comparative benchmarking, sensitivity analysis, and conditional robustness assessment. The five workbooks in this directory retain the original S0–S4 reference outputs. Additional numerical results for version 2.1.0 are supplied in the [complete computational package](../FESMADMIII_v2.1.0_Public.zip?raw=true), rather than as additional workbooks in this directory.
 
 ---
 
@@ -74,9 +74,9 @@ The computational results document the following analytical components.
 - Joint entropy.
 - Mutual information.
 - Normalized mutual information (NMI).
-- Conditional entropy-based diagnostic (CES).
-- Aggregate discrimination index (ADI).
-- Individual criterion contributions (ICI).
+- Criteria Effectiveness Score (CES).
+- Alternatives Distinction Index (ADI).
+- Integrated Criteria Importance (ICI).
 
 These diagnostics are interpreted in accordance with their mathematical definitions and algebraic relationships in the revised manuscript.
 
@@ -98,7 +98,7 @@ The reported analyses include:
 
 Sensitivity results characterize the behavior of the framework under the prescribed experimental conditions.
 
-They do not establish unconditional ranking invariance.
+They do not establish unconditional ranking invariance. The alpha-grid and performance-radius tests share an interval-width mechanism and provide overlapping sensitivity evidence.
 
 ---
 
@@ -155,46 +155,78 @@ Simulation frequencies are conditional on the adopted sampling assumptions and s
 
 ## 8. Reproduction of Computational Results
 
-All reference numerical outputs are associated with the revised computational application:
+### 8.1. Original S0–S4 Reference Workbooks
 
-`../code/FESMADMIII_App.R`
+The original reference calculations are implemented in `../code/FESMADMIII_App.R`, with input workbooks in `../data/`.
 
-The corresponding input datasets are located in:
-
-`../data/`
-
-To reproduce the reference results:
+To reproduce them:
 
 1. Launch the computational application in RStudio.
 2. Import the corresponding scenario input workbook.
 3. Select the reference membership level of alpha = 0.60.
 4. Set the simulation size to 1,000 realizations.
-5. Preserve the supplied scenario-specific parameters and random-seed settings.
-6. Execute the complete computational workflow.
-7. Export the generated result workbook.
-8. Compare the reproduced numerical outputs with the archived reference results.
+5. Preserve the supplied scenario-specific parameters and stored simulation configuration.
+6. Execute the computational workflow and export the result workbook.
+7. Compare it with the corresponding archived reference workbook.
 
-Computational comparisons should account for numerical precision, software versions, and the prescribed simulation configuration.
+Comparisons should account for numerical precision, software versions and the prescribed simulation configuration. The alpha-grid outputs use the membership levels stored in the input settings.
+
+### 8.2. Additional Numerical Results — Version 2.1.0
+
+Download and extract the [v2.1.0 computational package](../FESMADMIII_v2.1.0_Public.zip?raw=true). The paths in the following table are relative to its extracted root.
+
+| Analysis or material | Principal files |
+| --- | --- |
+| Consolidated additional numerical results | `results/R2_Analysis.xlsx` and the accompanying CSV files |
+| Affine-anchor sensitivity | `results/Anchor_Sensitivity.csv` |
+| Independently assigned disruptions | `results/Independent_Shocks.csv`, `results/Independent_Shock_Reference.csv` |
+| Original and conflicting-case random-weight references | `results/Random_Weight_Null.csv`, `results/Conflict_Random_Weights.csv` |
+| Twenty conflicting-criterion cases and eight comparators | `results/Conflict_Benchmarks.csv`, `results/Conflict_Scores.csv`, `results/Conflict_Correlations.csv` |
+| S21–S32 decomposition and integrated weights | `results/S21_S32_Decomposition.csv`, `results/Weight_Amplification.csv` |
+| Original scenario structure and severity | `results/Recovered_Centre_Formula.csv`, `results/Recovered_Severity.csv`, `results/Recovered_Scenario_Structure.csv`, `results/Severity_Association.csv` |
+| Point selection and certification policy | `results/Crisp_Interval_Decision.csv`, `results/Decision_Rule_Example.csv` |
+| Feasible S2 reversal | `results/S2_Feasible_Reversal_Inputs.csv`, `results/S2_Feasible_Reversal_Preferences.csv`, `results/S2_Feasible_Reversal_Scores.csv` |
+| Additional input matrices and domains | `results/New_Inputs.xlsx`, `results/App_Compatible_Inputs/` |
+
+The application-compatible workbooks comprise all twenty conflicting-criterion cases and the first four independent-disruption cases. All 100 independent cases are reproducible from the disclosed seed and analysis code. Typed records in `results/workbook_specs/` support regeneration of the 26 additional Excel workbooks.
+
+The package README provides the executable reproduction commands, dependencies, distributions, seeds, anchor construction and random-stream order. Its `docs/Experiment_Map.md` links analyses to manuscript locations and output files. The original implementation and reference materials are retained under `original_R1/` within the package.
+
+### 8.3. Interpretation of the Additional Experiments
+
+The anchor grid measures dependence on the declared normalization domain. Independently assigned disruptions remove the original systematic baseline-strength assignment, while retaining the original supplier centres. The conflicting-criterion cases and random-weight references examine the dependence of method concordance on criterion alignment.
+
+High rank agreement does not establish decision accuracy. A difference between crisp and interval point selections demonstrates a methodological consequence, while the certification policy illustrates a sufficient ordering requirement. The stored feasible S2 realization separately demonstrates a reversal under admissible inputs; overlap of outer bounds alone does not establish such a reversal or joint attainability of every enclosed rank.
 
 ---
 
 ## 9. Reproduction of Manuscript Figures
 
-Figures 2–13 of the revised manuscript can be reproduced independently using:
+The complete `../code/FESMADMIII_Figures_Standalone.R` script reproduces **Figures 2–16** from embedded numerical series, without additional packages, input workbooks, Python or a network connection. It requires R version 4.0 or later.
 
-`../code/FESMADMIII_Figures_Standalone.R`
+Open the R file in RStudio and click **Source**. All fifteen figures are drawn in the **Plots** pane, with progress in the console. The last displayed image is Figure 16; use the Plots Back/Forward arrows for the preceding images. From the repository root, the equivalent command is:
 
-The standalone script uses embedded numerical series corresponding to the reported study results.
+```r
+source("code/FESMADMIII_Figures_Standalone.R", encoding="UTF-8")
+```
 
-It reproduces the graphical presentation without independently recomputing the mathematical model.
+Use `fes_plot(14)` to display one figure or `fes_show_all()` to display the series again. Figure 1 is the separate methodological workflow diagram.
 
-Full numerical recomputation requires execution of the main analytical application with the corresponding input datasets.
+For all fifteen PDF figures:
+
+```r
+fes_export(directory="fes_figures_2_16", format="pdf")
+```
+
+`fes_export(format="all", dpi=300)` produces **45 files**: fifteen PDF, fifteen PNG and fifteen SVG exports. SVG requires Cairo support. Progress and the absolute output path are printed during export.
+
+The plotting script renders the reported results without re-estimating the mathematical model. Numerical recomputation follows the original and additional workflows described in Section 8.
 
 ---
 
 ## 10. Scientific Interpretation and Limitations
 
-The supplied results are based on synthetic illustrative supplier profiles and hypothetical operating scenarios.
+The supplied results are based on synthetic illustrative supplier profiles, assumed weights and radii, and hypothetical operating scenarios. No practitioner or out-of-sample validation is available.
 
 They support methodological assessment, numerical verification, comparative evaluation, and computational reproducibility.
 
