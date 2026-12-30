@@ -12,9 +12,7 @@ authors:
     given-names: "Sideris"
     affiliation: "Department of Physics, Democritus University of Thrace, Greece"
 
-version: "2.0.0"
-
-doi: "10.5281/zenodo.24664497"
+version: "2.1.0"
 
 license: MIT
 
