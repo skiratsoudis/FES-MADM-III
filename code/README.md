@@ -18,7 +18,7 @@ The computational package separates numerical model execution from the graphical
 | File | Description |
 | --- | --- |
 | `FESMADMIII_App.R` | Self-contained R-based analytical application integrating the mathematical engine, interactive interface, robustness analyses, visualization, and result exports. |
-| `FESMADMIII_Figures_Standalone.R` | Independent Base R script for reproducing Figures 2–13 of the revised manuscript from embedded numerical series. |
+| `FESMADMIII_Figures_Standalone.R` | Independent Base R script for reproducing Figures 2–16 of the revised manuscript from embedded numerical series. |
 
 ---
 
@@ -247,57 +247,91 @@ The supplied reference result workbooks are available in the repository's `resul
 
 ## 7. Standalone Figure Reproduction
 
-The file `FESMADMIII_Figures_Standalone.R` independently reproduces Figures 2–13 of the revised manuscript.
+`FESMADMIII_Figures_Standalone.R` is the complete standalone plotting script for **Figures 2–16** of the manuscript. It renders embedded study results across the original scenarios and the additional synthetic experiments.
+
+| Figures | Content |
+| --- | --- |
+| 2–13 | Scores, weights, information diagnostics, correlations, sensitivity, comparator agreement and uncertainty results |
+| 14 | Affine-anchor sensitivity of the signed S2 score difference |
+| 15 | S21–S32 criterion contributions and X5 integrated weights |
+| 16 | Random-weight reference distributions and conflicting-case comparator agreement |
+
+Figure 1 is the separate methodological workflow diagram.
 
 ### 7.1. Requirements
 
 - R version 4.0 or later.
 - No additional R packages.
-- No external input files.
-- No internet connection.
+- No external input workbooks, Python or network connection.
+- Cairo support is required for SVG export.
 
-### 7.2. Execution within RStudio
+These requirements concern the standalone plotting script. The Decision Studio dependencies are listed in Section 3.1.
 
-```r
-source(
-  "FESMADMIII_Figures_Standalone.R",
-  encoding = "UTF-8"
-)
-```
+### 7.2. Display within RStudio
 
-To display an individual figure:
+Open the complete R script and click **Source**. It automatically draws all fifteen figures in the **Plots** pane and prints progress in the console. The last displayed image is Figure 16. Use the Plots Back/Forward arrows to inspect the preceding images and Zoom for a larger view.
+
+From the directory containing the script, the equivalent command is:
 
 ```r
-fes_plot(10)
+source("FESMADMIII_Figures_Standalone.R", encoding="UTF-8")
 ```
 
-To export all supported figures:
+From the repository root, use `source("code/FESMADMIII_Figures_Standalone.R", encoding="UTF-8")`.
+
+To display a particular image:
 
 ```r
-fes_plot(
-  2:13,
-  directory = "fes_figures",
-  format = "pdf"
-)
+fes_plot(14)
 ```
 
-Supported graphical formats include PDF, PNG, and SVG.
+To display the complete series again:
 
-### 7.3. Command-Line Execution
+```r
+fes_show_all()
+```
+
+`fes_plot()` previews Figure 2. To import the functions without automatic previews, set `options(fes.figures.display_on_source=FALSE)` before Source.
+
+### 7.3. File Export
+
+To export all fifteen PDF figures:
+
+```r
+fes_export(directory="fes_figures_2_16", format="pdf")
+```
+
+To export fifteen PDF, fifteen PNG and fifteen SVG files, for **45 files in total**:
+
+```r
+fes_export(directory="fes_figures_2_16", format="all", dpi=300)
+```
+
+To export 600-dpi PNG files:
+
+```r
+fes_export(directory="fes_figures_2_16", format="png", dpi=600)
+```
+
+Each saved file is reported in the console, followed by the absolute output path. `fes_plot(2:16, directory="fes_figures_2_16", format="pdf")` is also supported. Use `figures=c(14,15,16)` in `fes_export()` to export a subset.
+
+### 7.4. Command-Line Execution
+
+From the directory containing the script:
 
 ```bash
-Rscript FESMADMIII_Figures_Standalone.R fes_figures all
+Rscript FESMADMIII_Figures_Standalone.R fes_figures_2_16 pdf
 ```
 
-### 7.4. Scope of Graphical Reproduction
+The optional arguments are the output directory, format (`pdf`, `png`, `svg` or `all`) and PNG resolution. PDF is the default format; PNG defaults to 300 dpi.
 
-The standalone script uses numerical series embedded from the reported study results at reporting precision.
+### 7.5. Scope and Supplementary Numerical Analyses
 
-It reproduces the manuscript's graphical outputs but does not independently re-estimate the decision model.
+The plotted numerical series are embedded in the script. Figure 16 retains all 5,000 original-scenario and 20,000 conflicting-case random-weight observations, stored losslessly in compact form. The script renders the reported results and does not re-estimate the decision model.
 
-For full numerical recomputation, users should execute `FESMADMIII_App.R` using the supplied scenario workbooks.
+The original S0–S4 numerical calculations are implemented in `FESMADMIII_App.R`. The additional numerical experiments and their complete reproduction instructions are provided in the [v2.1.0 computational package](../FESMADMIII_v2.1.0_Public.zip?raw=true). After extracting it, consult its `README.md` and `docs/Experiment_Map.md` for anchor sensitivity, independent disruptions, conflicting criteria, random-weight references, scenario rules, criterion decomposition and decision examples.
 
-Figure 1 is the separate methodological workflow diagram and is not generated by this script.
+The original R application can load the additional workbooks in the package's `results/App_Compatible_Inputs/` directory. The supplied case workbooks comprise twenty conflicting-criterion cases and the first four independent-disruption cases; all 100 independent cases are reproducible from the disclosed seed and analysis code.
 
 ---
 
@@ -319,7 +353,7 @@ The framework supports transparent supplier evaluation and monitoring. It does n
 
 ---
 
-## 9. Reproducibility and Computational Audit
+## 9. Reproducibility
 
 For reproducible execution, users should retain:
 
