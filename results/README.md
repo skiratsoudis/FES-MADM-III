@@ -7,7 +7,7 @@ This directory contains the reference computational outputs supporting the revis
 
 **Scenario-based supplier ranking with interval entropy certificates: the FES-MADM III framework**
 
-The results document the numerical behavior of the revised framework across five synthetic scenarios, incorporating interval-aware evaluation, entropy-based weighting, supplier ranking, comparative benchmarking, sensitivity analysis, and conditional robustness assessment. The five workbooks in this directory retain the original S0–S4 reference outputs. Additional numerical results for version 2.1.0 are supplied in the [complete computational package](../FESMADMIII_v2.1.0_Public.zip?raw=true), rather than as additional workbooks in this directory.
+The results document the numerical behavior of the revised framework across five synthetic scenarios, incorporating interval-aware evaluation, entropy-based weighting, supplier ranking, comparative benchmarking, sensitivity analysis, and conditional robustness assessment. The five workbooks in this directory retain the original S0–S4 reference outputs. Additional numerical results are supplied under [supplementary/results/](../supplementary/results/), with complete R reproduction instructions in the [reproduction guide](../docs/Reproduction_Guide.md).
 
 ---
 
@@ -173,7 +173,7 @@ Comparisons should account for numerical precision, software versions and the pr
 
 ### 8.2. Additional Numerical Results — Version 2.1.0
 
-Download and extract the [v2.1.0 computational package](../FESMADMIII_v2.1.0_Public.zip?raw=true). The paths in the following table are relative to its extracted root.
+Additional numerical outputs are directly available in [supplementary/results/](../supplementary/results/). The paths in the following table are relative to `supplementary/`.
 
 | Analysis or material | Principal files |
 | --- | --- |
@@ -188,9 +188,9 @@ Download and extract the [v2.1.0 computational package](../FESMADMIII_v2.1.0_Pub
 | Feasible S2 reversal | `results/S2_Feasible_Reversal_Inputs.csv`, `results/S2_Feasible_Reversal_Preferences.csv`, `results/S2_Feasible_Reversal_Scores.csv` |
 | Additional input matrices and domains | `results/New_Inputs.xlsx`, `results/App_Compatible_Inputs/` |
 
-The application-compatible workbooks comprise all twenty conflicting-criterion cases and the first four independent-disruption cases. All 100 independent cases are reproducible from the disclosed seed and analysis code. Typed records in `results/workbook_specs/` support regeneration of the 26 additional Excel workbooks.
+The application-compatible workbooks comprise all twenty conflicting cases and the first four independent-disruption cases. The complete design inputs under `supplementary/data/` reproduce all 100 independent cases and all 25,000 random-weight comparisons through the application's `fes_run_supplementary()` function. Add `--excel` to regenerate the 26 additional workbooks.
 
-The package README provides the executable reproduction commands, dependencies, distributions, seeds, anchor construction and random-stream order. Its `docs/Experiment_Map.md` links analyses to manuscript locations and output files. The original implementation and reference materials are retained under `original_R1/` within the package.
+See the [reproduction guide](../docs/Reproduction_Guide.md) for R commands, distributions, retained design streams, anchors and draw order. The [experiment map](../docs/Experiment_Map.md) links analyses to manuscript locations and outputs. In the complementary-pair cases, CRITIC-TOPSIS gives constant closeness: its unique leader and rank correlations are undefined and represented by empty cells. This corrects the corresponding entries in the earlier supplementary outputs; all other model scores and comparator outcomes are retained.
 
 ### 8.3. Interpretation of the Additional Experiments
 
@@ -202,7 +202,7 @@ High rank agreement does not establish decision accuracy. A difference between c
 
 ## 9. Reproduction of Manuscript Figures
 
-The complete `../code/FESMADMIII_Figures_Standalone.R` script reproduces **Figures 2–16** from embedded numerical series, without additional packages, input workbooks, Python or a network connection. It requires R version 4.0 or later.
+The complete `../code/FESMADMIII_Figures_Standalone.R` script reproduces **Figures 2–16** from embedded numerical series, without additional packages, input workbooks or a network connection. It requires R version 4.0 or later.
 
 Open the R file in RStudio and click **Source**. All fifteen figures are drawn in the **Plots** pane, with progress in the console. The last displayed image is Figure 16; use the Plots Back/Forward arrows for the preceding images. From the repository root, the equivalent command is:
 

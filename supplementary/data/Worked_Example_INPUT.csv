@@ -1,0 +1,4 @@
+Criterion,Type,A_center,A_radius,B_center,B_radius,C_center,C_radius,Subjective_Center,Subjective_Radius,Anchor_Lower,Anchor_Upper,Alpha
+X1,cost,20,2,35,3,50,4,0.40,0.08,10,60,0.60
+X2,benefit,80,5,55,4,65,6,0.35,0.07,30,95,0.60
+X3,cost,5,0.5,8,0.6,6,0.4,0.25,0.05,3,10,0.60

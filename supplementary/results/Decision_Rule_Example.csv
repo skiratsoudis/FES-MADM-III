@@ -1,0 +1,6 @@
+"scenario","point_action","interval_action","winner_lower","largest_rival_upper","S32_upper","certified"
+"S0","Select S21","Defer irreversible award; obtain additional evidence","0.028897732320559422","0.043067824991240206","0.0409918733104042",FALSE
+"S1","Select S21","Defer irreversible award; obtain additional evidence","0.026721387286029845","0.046140626661189267","0.04309013992122207",FALSE
+"S2","Select S21","Defer irreversible award; obtain additional evidence","0.025657894161176694","0.043754503790911461","0.043462505521834387",FALSE
+"S3","Select S21","Defer irreversible award; obtain additional evidence","0.026681360939718804","0.044977288074797471","0.043712463411168537",FALSE
+"S4","Select S21","Defer irreversible award; obtain additional evidence","0.027914264226611175","0.046007529224910144","0.04254485344965897",FALSE

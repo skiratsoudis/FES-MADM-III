@@ -1,0 +1,5 @@
+FES-MADM III supplementary results
+Shifted-ratio leaders: S04=5; S32=35
+Independent-disruption leaders: S21=96; S32=4
+Original random-weight draws: 5000
+Conflicting-case random-weight draws: 20000

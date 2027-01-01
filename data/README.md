@@ -140,3 +140,8 @@ Application to actual procurement decisions requires independently validated per
 These datasets form part of the computational reproducibility package of the FES-MADM III framework, developed within the research programme on information-theoretic multicriteria decision analytics at the Department of Physics, Democritus University of Thrace, Greece.
 
 For citation instructions and version-specific archival information, consult the main repository documentation and the corresponding Zenodo record.
+
+
+## Additional numerical design inputs
+
+Complete supplementary design inputs, including full-precision tabular representations of the original matrices and retained stochastic draws, are supplied under `supplementary/data/`. See the [reproduction guide](../docs/Reproduction_Guide.md) for their specifications and the integrated R execution commands. Original Excel workbooks in this directory retain their original values and format.

@@ -1,0 +1,8 @@
+Parameter,Value,Description
+Comparison_first,S32,First alternative in the signed-criterion comparison
+Comparison_second,S23,Second alternative in the signed-criterion comparison
+Perturbation_candidates,"S23,S32",Comma-separated alternative identifiers
+Perturbation_step,0.05,Fraction of fixed anchor span
+Importance_radius_factor,0.25,Fraction of alternative importance centres
+Alpha_grid,"0,0.2,0.4,0.6,0.8,1",Membership levels for sensitivity analysis
+Monte_Carlo_draws,1000,Simulation sample count for the provided numerical study
