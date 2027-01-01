@@ -2,546 +2,309 @@
 
 ## Fuzzy Entropy–Synergy Multi-Attribute Decision-Making III
 
+**R replication package, version 2.1.1**
 
-**Original v2.0.0 archival DOI**
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25863973.svg)](https://doi.org/10.5281/zenodo.25863973)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24664497.svg)](https://doi.org/10.5281/zenodo.24664497)
+Computational materials accompanying the manuscript **“Scenario-based supplier ranking with interval entropy certificates: the FES-MADM III framework”** and **Online Resource 1**.
 
+**Department of Physics, Democritus University of Thrace, Greece**
 
-**An interval-aware information-theoretic framework for advanced multicriteria decision analysis under uncertainty**
-
-![Replication Package](https://img.shields.io/badge/Replication_package-2.1.1-blue)
-![Language](https://img.shields.io/badge/Language-R-276DC3)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Research](https://img.shields.io/badge/Research-Information%20Theory-purple)
-![Methodology](https://img.shields.io/badge/Methodology-Fuzzy%20MCDM-orange)
-![Reproducibility](https://img.shields.io/badge/Research-Reproducibility-teal)
-
-**Department of Physics | Democritus University of Thrace (DUTH) | Greece**
-
----
-
-## Computational Materials — Version 2.1.1
-
-[**Download the complete repository**](https://github.com/skiratsoudis/FES-MADM-III/archive/refs/heads/main.zip)
-
-The public software comprises the integrated R application and the standalone R script for Figures 2–16. The application also provides batch execution of the additional numerical experiments. Original scenario inputs and results remain in `data/` and `results/`; the additional design inputs and full-precision outputs are available in [supplementary/](supplementary/README.md).
-
-See the [reproduction guide](docs/Reproduction_Guide.md) for executable R commands, stochastic design inputs and Excel exports. The DOI above identifies the original v2.0.0 archive and does not identify the current supplementary implementation.
-
----
-
-## Overview
-
-FES-MADM III is an advanced information-theoretic multicriteria decision-making framework developed to support mathematically structured, uncertainty-aware, and transparent decision analysis in complex environments.
-
-The framework integrates fuzzy input representation, interval probability modeling, Shannon entropy, constrained optimization, integrated criterion weighting, uncertainty-aware ranking, and multidimensional robustness assessment within a unified computational architecture.
-
-Its distinctive methodological contribution lies in extending conventional point-based multicriteria evaluation through the systematic integration of representative rankings, mathematical entropy certificates, conservative uncertainty enclosures, and information-theoretic diagnostics.
-
-FES-MADM III provides a comprehensive analytical environment for examining both decision outcomes and the informational mechanisms through which they are generated. The numerical study is methodological and uses synthetic supplier profiles; it does not establish empirical supplier quality or comparative selection accuracy.
-
-This repository contains the computational research package accompanying the scientific manuscript:
-
-**Scenario-based supplier ranking with interval entropy certificates: the FES-MADM III framework**
-
----
-
-## 1. Scientific Contributions
-
-### Interval-Aware Decision Architecture
-
-- Systematic propagation of fuzzy alpha-cut intervals.
-- Fixed-affine normalization of heterogeneous decision criteria.
-- Sharp marginal conditional-probability bounds.
-- Bounded-simplex probability enclosures.
-- Structured representation of decision uncertainty.
-
-### Information-Theoretic Assessment
-
-- Exact entropy maximization over bounded probability simplexes.
-- Certified lower bounds for minimum entropy.
-- Feasible entropy-minimum candidates and certificate-gap assessment.
-- Entropy-based criterion discrimination.
-- Integration of objective and subjective criterion importance.
-- Criterion-level informational contribution analysis.
-
-### Uncertainty-Aware Ranking
-
-- Constrained operational probability and weight representatives.
-- Representative multicriteria scores and rankings.
-- Conservative score and rank enclosures.
-- Certified pairwise ordering relationships.
-- Identification of stable leading alternatives.
-
-### Robustness and Decision Intelligence
-
-- Multidimensional sensitivity analysis.
-- Comparative MCDM benchmarking.
-- Normalization and preference sensitivity.
-- Alternative-set stability and rank-reversal assessment.
-- Conditional Monte Carlo rank-acceptability analysis.
-- Information-theoretic interpretation of decision behavior.
-
-The integration of these components establishes a coherent mathematical and computational architecture for multicriteria evaluation under imprecise information.
-
----
-
-## 2. Methodological Architecture
-
-```mermaid
-flowchart TD
-    A["Decision Problem and Fuzzy Inputs"]
-    B["Alpha-Cut Interval Representation"]
-    C["Fixed-Affine Normalization"]
-    D["Sharp Marginal Probability Bounds"]
-    E["Bounded-Simplex Enclosures"]
-    F["Entropy Certificates and Diversification"]
-    G["Integrated Criterion Weighting"]
-    H["Feasible Operational Representatives"]
-    I["Representative Scores and Rankings"]
-    J["Conservative Score and Rank Enclosures"]
-    K["Information-Theoretic Diagnostics"]
-    L["Sensitivity, Benchmarking and Robustness"]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
-    E --> H
-    G --> H
-    H --> I
-    E --> J
-    G --> J
-    H --> K
-    I --> L
-    J --> L
-    K --> L
-```
-
-The framework preserves the distinction between exact bounded-simplex results, certified conservative bounds, feasible operational representatives, and conditional stochastic assessments.
-
-For a detailed methodological overview, consult:
-
-[Methodological Framework](docs/Methodology_Summary.md)
-
----
-
-## 3. FES-MADM III Decision Studio
-
-### Integrated Computational Environment
-
-The revised framework is implemented through:
-
-`code/FESMADMIII_App.R`
-
-The application provides an interactive analytical environment integrating the mathematical engine, computational experiments, visualization, and structured result exports.
-
-### Core Functionalities
-
-| Analytical component | Functionality |
+| Resource | Location |
 | --- | --- |
-| Input processing | Structured Excel scenario datasets |
-| Fuzzy representation | Alpha-cut interval calculations |
-| Normalization | Fixed-affine and comparative specifications |
-| Probability modeling | Conditional probabilities and bounded simplexes |
-| Entropy analysis | Entropy certificates and diversification |
-| Weighting | Objective and subjective importance integration |
-| Ranking | Representative scores and uncertainty enclosures |
-| Diagnostics | Information-theoretic analytical measures |
-| Benchmarking | Eight comparative MCDM specifications |
-| Robustness | Deterministic and conditional stochastic experiments |
-| Visualization | Interactive analytical charts and tables |
-| Export | Excel, CSV, PNG, and ZIP |
+| Archived replication package, version 2.1.1 | [10.5281/zenodo.25863973](https://doi.org/10.5281/zenodo.25863973) |
+| Source repository | [skiratsoudis/FES-MADM-III](https://github.com/skiratsoudis/FES-MADM-III) |
+| Download the current repository | [ZIP of main](https://github.com/skiratsoudis/FES-MADM-III/archive/refs/heads/main.zip) |
+| Numerical and graphical reproduction | [Reproduction guide](docs/Reproduction_Guide.md) |
+| Experiment-to-result mapping | [Experiment map](docs/Experiment_Map.md) |
+| Machine-readable citation | [CITATION.cff](CITATION.cff) |
 
-The application operates locally within RStudio and provides a computational environment for reproducible numerical experimentation.
+Use the version-specific Zenodo archive for a fixed copy of the computational materials. The `main` branch can receive subsequent documentation or source updates; record the commit when using that branch. The original version 2.0.0 remains separately archived at [10.5281/zenodo.24664497](https://doi.org/10.5281/zenodo.24664497).
 
----
+## 1. Scope and methodological contribution
 
-## 4. Repository Architecture
+FES-MADM III connects fuzzy multicriteria inputs with representative rankings and explicit uncertainty enclosures. The formulation combines:
 
-The original R implementation, reference inputs and numerical outputs remain in the directories below. Additional experiments use the same application engine and the complete design inputs under `supplementary/data/`.
+- Symmetric triangular fuzzy inputs and α-cut interval propagation.
+- Fixed-affine normalization of benefit and cost criteria.
+- Sharp marginal conditional-probability bounds and enclosing bounded probability simplexes.
+- Exact entropy maximization over those simplexes, certified lower bounds for minimum entropy, and feasible minimum-entropy candidates.
+- Subjective–objective weight integration and feasible operational probability and weight representatives.
+- Representative scores, conservative score and rank bounds, and sufficient pairwise ordering guarantees.
+- Information-theoretic diagnostics, comparator methods, sensitivity experiments and conditional Monte Carlo rank acceptability.
 
+The probability simplexes enclose the attainable normalized-utility image; their points need not all arise from a common underlying performance realization. Likewise, feasible probability and weight representatives need not share one raw-input realization. Entropy certificates, feasible candidates, representative rankings and conservative ordering guarantees are therefore reported separately.
 
-### Repository Navigation
+The numerical study is **methodological and synthetic**. It examines the behaviour of the declared model rather than observed supplier quality, procurement success or comparative selection accuracy. Detailed formulations are provided in the manuscript, Online Resource 1 and the [methodological summary](docs/Methodology_Summary_v2_1_0.md).
 
-| Location | Description |
+## 2. Software and repository contents
+
+The public computational implementation consists of two R files:
+
+| File | Purpose |
 | --- | --- |
-| [code/](code/) | Executable computational implementation and user guide |
-| [data/](data/) | Structured scenario datasets and modeling parameters |
-| [results/](results/) | Reference numerical results and robustness analyses |
-| [docs/](docs/) | Scientific, methodological, and version-specific documentation |
-| [supplementary/](supplementary/README.md) | Additional design inputs, numerical results and application-compatible workbooks |
-| [docs/Reproduction_Guide.md](docs/Reproduction_Guide.md) | Complete R execution instructions and numerical interpretation |
+| [code/FESMADMIII_App.R](code/FESMADMIII_App.R) | Integrated mathematical engine, interactive Shiny application, original-study batch analysis, supplementary batch analysis and numerical exports. |
+| [code/FESMADMIII_Figures_Standalone.R](code/FESMADMIII_Figures_Standalone.R) | Standalone rendering and export of Figures 2–16 from embedded numerical series. It does not rerun the model. |
 
----
-
-## 5. Numerical Evaluation Framework
-
-The reference numerical study employs a controlled multi-scenario experimental architecture designed to investigate the mathematical properties, computational behavior, and comparative performance of FES-MADM III.
-
-| Parameter | Reference specification |
+| Directory | Contents |
 | --- | --- |
-| Supplier profiles | 40 |
-| Decision criteria | 10 |
-| Operating scenarios | 5 |
+| [code/](code/) | R application, standalone plotting script and software instructions. |
+| [data/](data/) | Original Excel input workbooks for S0–S4. |
+| [results/](results/) | Original reference output workbooks for S0–S4. |
+| [supplementary/data/](supplementary/data/) | Full-precision tabular inputs, retained simulation/design draws and additional experiment inputs. |
+| [supplementary/results/](supplementary/results/) | Supplementary reference CSV tables, consolidated workbooks, worked-example outputs and application-compatible case workbooks. |
+| [figures/](figures/) | Figure 1 workflow image and reference PDF exports of Figures 2–16. |
+| [docs/](docs/) | Reproduction instructions, experiment map, methodological documentation and release notes. |
+
+Original inputs are named `data/FESMADMIII_S0_INPUT.xlsx` through `FESMADMIII_S4_INPUT.xlsx`. Original reference outputs are named `results/FESMADMIII_S0_Results.xlsx` through `FESMADMIII_S4_Results.xlsx`.
+
+Additional Excel materials include `New_Inputs.xlsx`, `R2_Analysis.xlsx` and 24 input workbooks in `supplementary/results/App_Compatible_Inputs/`: C01–C20 and U001–U004. All 100 independent-disruption cases are recomputed by the supplementary batch workflow; the four U workbooks provide selected cases in the interactive application's input format. The experiment map connects individual manuscript and Online Resource results to their computational outputs.
+
+## 3. Reference study and additional experiments
+
+| Parameter | Specification |
+| --- | --- |
+| Supplier profiles | 40 synthetic profiles, S01–S40 |
+| Criteria | 10 |
+| Original scenarios | S0 baseline; S1 inflation and market tightening; S2 cyber/procurement disruption; S3 market consolidation; S4 budget tightening |
 | Fuzzy representation | Symmetric triangular fuzzy numbers |
-| Reference normalization | Fixed-affine normalization |
-| Reference membership level | Alpha = 0.60 |
-| Membership-level grid | 0.00, 0.20, 0.40, 0.60, 0.80, 1.00 |
+| Reference normalization | Fixed-affine |
+| Reference membership level | α = 0.60 |
+| Membership-level grid | 0, 0.2, 0.4, 0.6, 0.8, 1 |
 | Comparator specifications | 8 |
-| Monte Carlo realizations | 1,000 per reference scenario |
+| Original conditional simulations | 1,000 per scenario; 5,000 in total |
 
-### Scenario Configuration
+Scenario labels describe hypothetical numerical perturbations. They are not calibrated estimates of actual procurement shocks. The original centre transformations, common supplier severity values and radius factors are disclosed. The historical generation seed and contemporaneous design rationale of the original scenarios are not documented.
 
-| Scenario | Operating environment |
+| Experiment | Design and interpretation |
 | --- | --- |
-| S0 | Baseline |
-| S1 | Inflation and Market Tightening |
-| S2 | Cyber Procurement Disruption |
-| S3 | Market Consolidation |
-| S4 | Budget Tightening |
+| Shifted-ratio normalization | Forty runs: S32 leads 35 and S04 leads five; S21 leads none. |
+| Affine-anchor sensitivity | Nine coverage/padding settings. Six of eight alternatives to (2, 0.10) select S32 in S2; all nine retain S21 in the other original scenarios. |
+| Independently assigned disruptions | 100 cases with independent criterion–supplier severity and radius assignments, generated without baseline-strength assignment. S21 leads 96 cases and S32 four. |
+| Original random-weight reference | 1,000 Dirichlet(1,…,1) vectors per scenario; median Spearman agreement 0.9560–0.9618. |
+| Conflicting-criterion benchmark | Twenty 40-supplier cases, five complementary oriented criterion pairs, eight comparators and 1,000 reference-weight vectors per case. Pooled median random-weight agreement is approximately 0.0623. |
+| Criterion decomposition | Signed S21–S32 contributions and amplification/suppression of declared importance, including X5. |
+| Decision consequences | Different crisp and interval representative leaders in C04 and C11; an explicit sufficient-certification policy; a feasible underlying S2 realization that reverses the representative ordering. |
+| Worked example | Complete three-supplier, three-criterion calculation, including entropy extrema, weights, scores and bounds. |
 
-The controlled synthetic scenario architecture facilitates systematic methodological investigation, transparent comparison of alternative specifications, and reproducible assessment under different hypothetical operating conditions.
+The eight comparator specifications are the matched crisp ES-MADM II core; entropy-, CRITIC-, subjective- and matched-integrated-weight TOPSIS; fuzzy TOPSIS; VIKOR; and fuzzy VIKOR. Agreement is assessed through Spearman correlation, Kendall's τ-b and the WS similarity coefficient. It characterizes correspondence between rankings, not selection accuracy.
 
----
+In the complementary-pair benchmark, CRITIC–TOPSIS closeness is constant at 0.5. Its unique leader and rank correlations are **undefined**, not zero. Numerical differences at machine precision are not interpreted as discriminating rankings. This qualification concerns that benchmark; it does not replace the original S0–S4 comparator results.
 
-### Additional Synthetic Experiments
+## 4. Requirements and preparation
 
-| Experiment | Specification and principal result |
+R 4.0 or later is required. RStudio is convenient for the interactive application and the Plots pane, but is not required for command-line batch execution. The original and supplementary Excel-export workflows have been executed with R 4.5.1 and `openxlsx`.
+
+| Workflow | Dependencies |
 | --- | --- |
-| Affine-anchor sensitivity | Nine coverage/padding settings; six of eight alternatives to (2, 0.10) select S32 in S2, while all nine retain S21 in the other original scenarios |
-| Independently assigned disruptions | 100 cases with independent criterion–supplier severities and radius multipliers, generated without baseline-strength assignment; S21 leads 96 cases and S32 four |
-| Original random-weight reference | 1,000 Dirichlet weight vectors per scenario; median Spearman agreement 0.9560–0.9618 |
-| Conflicting-criterion benchmark | Twenty forty-supplier cases with five complementary criterion pairs, all eight comparators and 1,000 reference weight vectors per case; pooled median random-weight agreement 0.0623 |
-| Point-selection consequences | The interval representative and matched crisp core select different first-ranked suppliers in two conflicting-criterion cases |
-| Criterion decomposition | Signed S21–S32 contributions and the amplification or suppression of declared importance, including X5 |
-| Scenario construction | Disclosed original centre transformations, common severity values and radius factors; the historical generation seed and contemporaneous design rationale are not documented |
-| Decision consequences | An explicit sufficient-certification policy and a feasible underlying S2 realization reversing the representative ordering |
+| Original and supplementary CSV batch analysis | Standard R only |
+| Batch Excel export | `openxlsx` |
+| Interactive application | `shiny`, `DT`, `readxl`, `openxlsx`, `base64enc`, `ggplot2`, `zip` |
+| Standalone figures | Standard R; SVG export additionally requires Cairo support |
 
-The original shifted-ratio experiments select S32 in 35 runs and S04 in five; S21 leads none of the forty runs. High concordance on the aligned original criteria is interpreted against the random-weight reference rather than as evidence of superiority. The independent disruptions remain synthetic stress experiments, and the conflicting benchmark tests sensitivity to criterion conflict and aggregation conventions.
-
-The [reproduction guide](docs/Reproduction_Guide.md) documents distributions, retained design streams, anchors and draw order. Complete draws are supplied as numerical inputs; the R application recalculates all additional results. Twenty conflicting cases and the first four independent-disruption cases are supplied as application-compatible workbooks, and all 100 independent cases are recalculated from the retained design inputs. CRITIC-TOPSIS has constant closeness in the complementary-pair design, so its unique leader and rank correlations are undefined. The [experiment map](docs/Experiment_Map.md) links analyses to manuscript locations and output files.
-
----
-
-## 6. Information-Theoretic Decision Analytics
-
-FES-MADM III complements conventional multicriteria ranking with a structured examination of the underlying informational architecture.
-
-The analytical components include:
-
-- Marginal and conditional Shannon entropies.
-- Joint entropy.
-- Mutual information.
-- Normalized mutual information (NMI).
-- Criterion diversification.
-- Integrated Criteria Importance (ICI).
-- CES and ADI diagnostics.
-
-These quantities characterize the relationship between criterion-level discriminatory information, integrated weighting, and aggregate decision outcomes.
-
-Their mathematical relationships are explicitly recognized, supporting coherent interpretation of the underlying decision structure.
-
----
-
-## 7. Comparative Benchmarking
-
-The framework incorporates eight comparator specifications:
-
-1. Matched crisp ES-MADM II core.
-2. Entropy-weighted TOPSIS.
-3. CRITIC-weighted TOPSIS.
-4. Subjectively weighted TOPSIS.
-5. TOPSIS with matched integrated weights.
-6. Fuzzy TOPSIS.
-7. VIKOR.
-8. Fuzzy VIKOR.
-
-Comparative assessment includes supplier-level scores, rankings, leading alternatives, and ranking-agreement measures.
-
-Ranking correspondence is examined through Spearman rank correlation, Kendall rank correlation, and the WS similarity coefficient.
-
-This comparative architecture facilitates investigation of the influence of alternative information, weighting, normalization, and aggregation mechanisms on multicriteria decision outcomes.
-
----
-
-## 8. Sensitivity and Robustness Assessment
-
-FES-MADM III integrates deterministic uncertainty characterization with structured sensitivity and conditional stochastic assessment.
-
-| Analytical dimension | Implemented assessment |
-| --- | --- |
-| Fuzzy uncertainty | Alpha-cut sensitivity |
-| Subjective preferences | Alternative importance profiles |
-| Performance uncertainty | Uncertainty-radius multipliers |
-| Normalization | Alternative rules and positive-shift sensitivity |
-| Operational representation | Alternative feasible representatives |
-| Performance sensitivity | Individual performance-center perturbations |
-| Alternative-set stability | Supplier removal and dominated-alternative addition |
-| Conditional stochastic robustness | Monte Carlo rank-acceptability analysis |
-| Deterministic uncertainty | Conservative score and rank enclosures |
-| Criterion information structure | Entropy and correlation analysis |
-
-The combined analytical architecture supports the identification of stable decision options, uncertainty-sensitive alternatives, influential criteria, and mathematically supported comparative preferences.
-
-A particularly important methodological feature is the distinction between representative first-ranked alternatives, stable leading groups, and certified ordering relationships.
-
----
-
-## 9. Quick Start
-
-### Step 1 — Download the Computational Package
-
-Download the repository or clone it using:
+Download and extract the [archived package](https://doi.org/10.5281/zenodo.25863973), or clone the repository:
 
 ```bash
 git clone https://github.com/skiratsoudis/FES-MADM-III.git
+cd FES-MADM-III
 ```
 
-### Step 2 — Install the Required R Packages
+Run all subsequent commands from the **extracted package or repository root**, containing `code/`, `data/`, `results/` and `supplementary/`. In RStudio, set that directory as the working directory. Start with a fresh R session to avoid restored workspace objects or options affecting execution.
 
-Open RStudio and execute:
+For Excel batch export, install:
+
+```r
+install.packages("openxlsx")
+```
+
+Install the complete interactive dependency set only if using the Shiny application:
 
 ```r
 install.packages(c(
-  "shiny",
-  "DT",
-  "readxl",
-  "openxlsx",
-  "base64enc",
-  "ggplot2",
-  "zip"
+  "shiny", "DT", "readxl", "openxlsx",
+  "base64enc", "ggplot2", "zip"
 ))
 ```
 
-### Step 3 — Launch FES-MADM III
+## 5. Recompute the numerical results
 
-From the repository root, execute:
+For reproduction of the supplied reference experiments, use the batch workflows below. They replay the retained numerical inputs and stochastic draws through the R mathematical engine. New outputs are directed to separate reproduction folders so that the supplied reference files remain available for comparison. Repeating a command replaces existing files in its chosen output folder.
+
+### RStudio workflow
+
+Load the functions without launching the interactive interface:
 
 ```r
+options(fes.application.library_only = TRUE)
 source("code/FESMADMIII_App.R", encoding = "UTF-8")
 ```
 
-The analytical application launches through RStudio's local Shiny window integration.
+Recompute all original S0–S4 analyses and export the five result workbooks:
 
-### Step 4 — Execute the Computational Analysis
-
-1. Select an Excel scenario workbook from `data/`.
-2. Select the membership level.
-3. Specify the number of simulation draws.
-4. Retain the reference scenario configuration for numerical reproduction.
-5. Select Compute.
-6. Inspect and export the computational results.
-
-For reproduction of the reference numerical study, use alpha = 0.60 and 1,000 simulation realizations, preserving the supplied scenario-specific settings.
-
-The application processes one scenario workbook per computation.
-
-Repeat the procedure for all five scenarios to reproduce the complete reference numerical study.
-
-Detailed instructions:
-
-[Computational Implementation and User Guide](code/README.md)
-
----
-
-### Complete Original Study — R Workflow
-
-Recompute all original S0–S4 analyses and the 5,000 retained simulations from the repository root:
-
-```bash
-Rscript code/FESMADMIII_App.R --original .
+```r
+fes_run_original(
+  root = ".",
+  output = "results/reproduced",
+  export_excel = TRUE
+)
 ```
 
-The command writes CSV outputs under `results/reproduced/`. Add `--excel` to export the five result workbooks. The tabular inputs, preference profiles, Settings and complete retained numerical simulation draws are supplied under `supplementary/data/`; standard R suffices for CSV execution.
+Recompute the supplementary analyses and export the additional workbooks:
 
-### Additional Experiments — R Workflow
-
-From the repository root, recompute the supplementary numerical CSV files using the integrated application engine:
-
-```bash
-Rscript code/FESMADMIII_App.R --supplementary .
+```r
+fes_run_supplementary(
+  root = ".",
+  output = "results/reproduced_supplementary",
+  export_excel = TRUE
+)
 ```
 
-Add `--excel` to regenerate the 24 application-compatible case workbooks and two consolidated workbooks. Excel export requires `openxlsx`, already listed among the application dependencies. The CSV batch workflow requires standard R only. The [reproduction guide](docs/Reproduction_Guide.md) provides the equivalent RStudio commands and the complete design specifications.
+Set `export_excel = FALSE` if only CSV outputs are required; that mode does not require `openxlsx`.
 
----
+### Command-line workflow
 
-## 10. Standalone Graphical Reproduction
+CSV outputs, using standard R only:
 
-The complete script `code/FESMADMIII_Figures_Standalone.R` reproduces **Figures 2–16** using standard R, version 4.0 or later. No additional packages, input workbooks or network connection are required. Figure 1 is the separate methodological workflow diagram.
+```bash
+Rscript code/FESMADMIII_App.R --original . --output results/reproduced
+Rscript code/FESMADMIII_App.R --supplementary . --output results/reproduced_supplementary
+```
+
+To export Excel files as well:
+
+```bash
+Rscript code/FESMADMIII_App.R --original . --output results/reproduced --excel
+Rscript code/FESMADMIII_App.R --supplementary . --output results/reproduced_supplementary --excel
+```
+
+### Outputs and comparison
+
+| Workflow | Destination used above | Expected Excel exports |
+| --- | --- | --- |
+| Original study | `results/reproduced/S0/` through `S4/` | Five result workbooks, 25 sheets each. |
+| Supplementary analyses | `results/reproduced_supplementary/` | 24 case-input workbooks with six sheets each; `New_Inputs.xlsx` with 58 sheets; `R2_Analysis.xlsx` with 23 sheets. |
+
+Compare the regenerated tables with the original references in `results/` and the supplementary references in `supplementary/results/`. Compare worksheet/CSV content and numerical values rather than binary Excel files, whose metadata and serialization can differ. The [experiment map](docs/Experiment_Map.md) identifies the relevant outputs for each reported analysis.
+
+The original batch includes the membership-level grid, benchmarks, normalization, preference/fusion/representative sensitivity, performance and supplier-set perturbations, information diagnostics, score/rank bounds and all 5,000 retained simulations. The supplementary batch includes the additional designs, random-weight comparisons, scenario transformations, decision examples and worked-example calculations.
+
+### Retained stochastic inputs
+
+The package supplies complete numerical draws, not seeds alone. Original simulations use `S0_uniforms.bin.gz` through `S4_uniforms.bin.gz`; additional designs and reference weights are supplied under `supplementary/data/`. The retained PCG64 stream identifiers and draw ordering are documented in the reproduction guide.
+
+R reads these values and recomputes probabilities, entropy quantities, weights, scores, bounds and comparison statistics. Assigning the recorded integer to R's `set.seed()` does not reproduce a different generator's stream. Exact replay of the experimental inputs uses the retained numerical values; numerical comparisons should allow for floating-point arithmetic and reporting precision.
+
+## 6. Interactive application
+
+The Shiny interface supports exploration of individual scenarios, parameter changes, tables, plots and exports. To launch it after installing the application dependencies:
+
+```r
+options(fes.application.library_only = FALSE)
+source("code/FESMADMIII_App.R", encoding = "UTF-8")
+```
+
+Load an original workbook from `data/` or a case workbook from `supplementary/results/App_Compatible_Inputs/`, select the membership level and other settings, then compute and export the results. The application processes one scenario workbook at a time.
+
+For the reference slice, use α = 0.60 and the supplied scenario settings. Use the batch workflow in Section 5 when reproducing the complete original simulation experiment, because it explicitly replays the archived draws. Selecting the same simulation count in an interactive session does not by itself establish that the same random draws were used. Further interface instructions are in [code/README.md](code/README.md).
+
+## 7. Reproduce Figures 2–16
+
+The standalone script renders all fifteen figures from **embedded numerical series**. It requires no input workbook, additional R package or network connection. Figure 1 is the separate methodological workflow diagram supplied in `figures/`.
 
 | Figures | Content |
 | --- | --- |
-| 2–13 | Original score, weight, diagnostic, sensitivity, comparator and uncertainty plots |
-| 14 | Affine-anchor sensitivity of the signed S2 score gap |
-| 15 | S21–S32 criterion contributions and X5 integrated weights |
-| 16 | Random-weight reference distributions and conflicting-case comparator agreement |
+| 2–13 | Original score, weight, information, sensitivity, comparator and uncertainty plots. |
+| 14 | Affine-anchor sensitivity of the signed S2 score gap. |
+| 15 | S21–S32 criterion contributions and X5 integrated weights. |
+| 16 | Random-weight reference distributions and conflicting-case comparator agreement. |
 
 ### Display in RStudio
 
-Open the complete R script and click **Source**. All fifteen figures are drawn in the **Plots** pane, with progress shown in the console. The last displayed image is Figure 16; use the Plots Back/Forward arrows for the preceding images. The equivalent source command is:
-
 ```r
-source("code/FESMADMIII_Figures_Standalone.R", encoding="UTF-8")
+source("code/FESMADMIII_Figures_Standalone.R", encoding = "UTF-8")
 ```
 
-Use `fes_plot(14)` for an individual figure, or `fes_show_all()` to display the series again. `fes_plot()` previews Figure 2. To import the functions without previews, set `options(fes.figures.display_on_source=FALSE)` before Source.
-
-### Export All Fifteen Figures
+All fifteen figures are drawn in the Plots pane; Figure 16 is displayed last. Use the Plots Back/Forward arrows to inspect earlier figures, or call:
 
 ```r
-fes_export(directory="fes_figures_2_16", format="pdf")
+fes_plot(14)       # Display one selected figure.
+fes_show_all()     # Display Figures 2–16 again.
 ```
 
-This writes **15 PDF files**, showing progress and the absolute output path. `fes_export(format="all", dpi=300)` writes **45 files**: fifteen PDF, fifteen PNG and fifteen SVG exports. For 600-dpi PNGs, use `fes_export(format="png", dpi=600)`. SVG requires Cairo support.
+To load the plotting functions without automatically displaying the series:
 
-### Command-Line Export
+```r
+options(fes.figures.display_on_source = FALSE)
+source("code/FESMADMIII_Figures_Standalone.R", encoding = "UTF-8")
+```
+
+### Export
+
+```r
+fes_export(directory = "fes_figures_2_16", format = "pdf")
+```
+
+This produces fifteen PDF files. Other supported options include:
+
+```r
+fes_export(directory = "fes_figures_2_16", format = "all", dpi = 300)
+fes_export(directory = "fes_figures_2_16", format = "png", dpi = 600)
+```
+
+`format = "all"` exports fifteen PDFs, fifteen PNGs and fifteen SVGs. SVG export requires Cairo support.
+
+Command-line PDF export:
 
 ```bash
 Rscript code/FESMADMIII_Figures_Standalone.R fes_figures_2_16 pdf
 ```
 
-All plotted numerical series are embedded. Figure 16 includes all 5,000 original-scenario and 20,000 conflicting-case random-weight observations, stored losslessly in compact form. The script renders study results; model execution is provided by the corresponding computational workflows. The additional model calculations are implemented in `fes_run_supplementary()` within the application file.
+Graphical reproduction and numerical reproduction serve different purposes: the standalone script recreates the supplied study figures, while the application recomputes the underlying numerical analyses. Figure 16 retains the undefined CRITIC–TOPSIS comparison for the constant-score design.
 
----
+## 8. Interpretation and limitations
 
-## 11. Scientific and Operational Applicability
+The supplied data, preference inputs, radii and scenario magnitudes are assumed. No practitioner elicitation, real procurement validation or out-of-sample assessment is claimed. Original scenario severity is associated with baseline strength, and the original criteria are positively aligned after preference orientation. The additional experiments examine these design dependencies without establishing empirical superiority.
 
-The general mathematical formulation of FES-MADM III provides a transferable analytical foundation for complex multicriteria decision problems across diverse scientific and operational domains.
+Interpret the outputs according to their mathematical status:
 
-Potential application areas include:
+- Exact entropy maxima refer to the declared enclosing bounded simplexes. The lower certificate for minimum entropy is not generally the exact minimum; a feasible candidate supplies an upper bound on that minimum.
+- Representative ranks depend on the specified normalization, weighting and representative-selection rules.
+- Outer score and rank enclosures can be broad. Overlap alone establishes neither an attainable reversal nor joint attainability of the enclosed ranks.
+- Conditional Monte Carlo frequencies describe outcomes under an imposed sampling law. They are neither empirical success probabilities nor fuzzy membership grades; Wilson intervals describe Monte Carlo sampling variability under that law.
+- CES measures integrated-weighted criterion-level discrimination; ADI describes aggregate score concentration. NMI is algebraically determined by CES and ADI where defined, so these diagnostics are not independent confirmations of ranking robustness.
+- High rank agreement can reflect shared input geometry. Constant-score comparator cases do not provide a discriminating ranking.
+- Calculations use floating-point arithmetic rather than directed-rounding interval arithmetic.
 
-- Strategic sourcing and procurement analytics.
-- Supplier evaluation and monitoring.
-- Supply chain resilience.
-- Logistics and operational planning.
-- Engineering and infrastructure evaluation.
-- Risk-informed decision-making.
-- Resource allocation and prioritization.
-- Project evaluation and investment prioritization.
-- Human resource management.
-- Strategic and organizational decision support.
+Potential applications require justified measurements, preferences, normalization domains and decision requirements. The supplied synthetic study does not validate deployment in those settings.
 
-The modular computational architecture facilitates adaptation to application-specific performance measurements, preference parameters, uncertainty representations, and operational requirements.
+## 9. Documentation
 
-By integrating representative rankings with entropy certificates, conservative uncertainty enclosures, and structured robustness assessments, FES-MADM III provides an analytical foundation for transparent, interpretable, and mathematically supported decision-making.
+- [Software and interactive user guide](code/README.md)
+- [Original input data](data/README.md)
+- [Original reference results](results/README.md)
+- [Supplementary computational materials](supplementary/README.md)
+- [Numerical and graphical reproduction guide](docs/Reproduction_Guide.md)
+- [Experiment-to-result map](docs/Experiment_Map.md)
+- [Methodological summary](docs/Methodology_Summary_v2_1_0.md)
+- [Release notes](docs/Release_Notes.md)
 
-Empirical applications can build upon this foundation using independently validated datasets and context-specific parameterization.
+## 10. Version attribution and citation
 
----
+| Version | Scope | Archival identifier |
+| --- | --- | --- |
+| 2.1.1 | Integrated R replication package for the original and additional analyses, including retained inputs, reference outputs and Figures 2–16. | [10.5281/zenodo.25863973](https://doi.org/10.5281/zenodo.25863973) |
+| 2.1.0 | Earlier supplementary distribution, superseded by the integrated 2.1.1 R workflow. | See the release notes for its development history. |
+| 2.0.0 | Original archival implementation and reference numerical materials. | [10.5281/zenodo.24664497](https://doi.org/10.5281/zenodo.24664497) |
+| 1.0.1 | Historical archival release. | [10.5281/zenodo.19651093](https://doi.org/10.5281/zenodo.19651093) |
 
-## 12. Reproducibility and Open Research
+For the complete current replication package, cite:
 
-The repository is structured to facilitate:
+> Kiratsoudis, S. (2027). *FES-MADM III: R replication package for scenario-based supplier ranking with interval entropy certificates* (Version 2.1.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25863973
 
-- Independent numerical recomputation.
-- Transparent examination of modeling assumptions.
-- Reproduction of reference computational outputs.
-- Methodological benchmarking.
-- Structured sensitivity experimentation.
-- Graphical reproduction.
-- Scientific reuse and methodological extension.
+Use the version 2.0.0 DOI when citing that original archive. It does not identify the later supplementary materials. When using subsequent repository changes, record the software version and commit alongside the relevant archival citation. Machine-readable metadata are provided in [CITATION.cff](CITATION.cff).
 
-For reproducible execution, the original scenario workbooks, normalization anchors, computational settings, random-seed configuration, and software environment should be preserved.
+## 11. Authorship and license
 
-The scenario-specific reference outputs provide a structured basis for comparison with independently reproduced numerical results.
+Computational framework and software: **Dr Sideris Kiratsoudis**, Department of Physics, Democritus University of Thrace, Greece.
 
-The computational materials support transparent scientific investigation and further development of information-theoretic multicriteria decision methodologies.
-
-### Numerical Reproduction
-
-Original and additional numerical analyses use the same R mathematical engine. Complete input matrices and retained stochastic draws are provided alongside the reference outputs. See [docs/Reproduction_Guide.md](docs/Reproduction_Guide.md) for execution instructions, the three-supplier worked example and the treatment of constant-score comparator cases.
-
-The study uses synthetic data, assumed weights and radii, and constructed scenario magnitudes. No practitioner or out-of-sample validation is available. Deterministic outer bounds can be conservative; overlap alone proves neither reversibility nor joint attainability of the enclosed ranks. Monte Carlo rank frequencies depend on the stipulated sampling law and are not empirical supplier-success probabilities or fuzzy membership grades.
-
----
-
-## 13. Version History and Scientific Archiving
-
-### Version 2.1.1 — Integrated R Reproduction
-
-The public distribution uses the integrated R application for original and additional numerical analyses and the standalone R script for Figures 2–16. Complete retained design draws, reference outputs and additional workbooks are directly available under `supplementary/`. The CRITIC-TOPSIS entries for the complementary-pair benchmark identify its constant-score degeneracy rather than reporting rankings induced by rounding differences.
-
-Use the repository commit for version-specific attribution until a corresponding archival identifier is assigned.
-
-### Version 2.1.0 — Supplementary Synthetic Experiments
-
-Introduced affine-anchor sensitivity, independently assigned disruptions, conflicting-criterion and random-weight benchmarks, disclosed original scenario rules, S21–S32 decomposition, weight analysis, decision examples and Figures 14–16. The current R workflow supersedes that supplementary distribution.
-
-### Version 2.0.0 — Original Archival Release
-
-Major mathematical, scientific, and computational revision introducing the interval entropy certificate architecture, expanded uncertainty-aware ranking, comparative benchmarking, and multidimensional robustness assessment.
-
-**Version-specific archival DOI:**
-
-[10.5281/zenodo.24664497](https://doi.org/10.5281/zenodo.24664497)
-
-Original input and result workbooks remain available in `data/` and `results/`.
-
-### Version 1.0.1
-
-Metadata synchronization and scientific archival release.
-
-### Version 1.0.0
-
-Initial public computational reproducibility release.
-
-### Historical Archival Record
-
-[10.5281/zenodo.19651093](https://doi.org/10.5281/zenodo.19651093)
-
-### Release Documentation
-
-[Detailed Release Notes](docs/Release_Notes.md)
-
----
-
-## 14. Scientific Attribution
-
-FES-MADM III forms part of the research programme on advanced information-theoretic multicriteria decision-making methodologies developed at:
-
-**Department of Physics**
-
-**Democritus University of Thrace (DUTH)**
-
-**Greece**
-
-The framework contributes to the integration of fuzzy decision analysis, Shannon information theory, interval uncertainty characterization, constrained optimization, and robustness-oriented operational research.
-
----
-
-## 15. Citation
-
-Cite the computational version used in the analysis.
-
-**Original implementation and reference numerical materials — version 2.0.0:**
-
-[10.5281/zenodo.24664497](https://doi.org/10.5281/zenodo.24664497)
-
-**Current implementation and additional experiments — version 2.1.1:**
-
-Identify the repository commit used for the analysis, together with the software version. The original v2.0.0 DOI must not be used to imply that the current supplementary materials are contained in that archive. Current software metadata are supplied in `CITATION.cff`; historical releases retain their original attribution.
-
----
-
-## 16. License
-
-The computational implementation is distributed under the MIT License.
-
-See the [LICENSE](LICENSE) file for the applicable terms.
-
----
-
-## Research Perspective
-
-FES-MADM III advances the integration of information theory and fuzzy multicriteria decision analysis through an explicit interval-aware mathematical and computational architecture.
-
-Its scientific contribution lies in extending conventional ranking generation toward a structured characterization of decision uncertainty, informational discrimination, methodological sensitivity, and comparative decision stability.
-
-The framework provides a mathematically grounded and computationally accessible foundation for further research in information-theoretic decision analytics, robust multicriteria evaluation, uncertainty quantification, and scenario-based decision support.
-
-**From information to uncertainty-aware decisions.**
+The software is distributed under the **MIT License**. See [LICENSE](LICENSE) for its terms.
