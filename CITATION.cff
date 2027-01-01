@@ -14,6 +14,10 @@ authors:
 
 version: "2.1.1"
 
+doi: "10.5281/zenodo.25863973"
+
+date-released: "2027-01-01"
+
 license: MIT
 
 repository-code: "https://github.com/skiratsoudis/FES-MADM-III"
