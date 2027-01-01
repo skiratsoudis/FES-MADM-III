@@ -79,10 +79,11 @@ install.packages(c(
 
 ### 3.2. Launching the Application
 
-Open RStudio, navigate to the directory containing the application script, and execute:
+Open RStudio, set the working directory to the **repository root**, and execute:
 
 ```r
-source("FESMADMIII_App.R", encoding = "UTF-8")
+options(fes.application.library_only = FALSE)
+source("code/FESMADMIII_App.R", encoding = "UTF-8")
 ```
 
 Alternatively, open the complete R script in RStudio and execute it using the Source command.
@@ -132,21 +133,9 @@ Users should preserve the provided workbook structure when introducing alternati
 
 ### 4.3. Scenario Execution
 
-The application processes one scenario workbook per computation.
+The interactive application processes one workbook at a time. Load an original scenario workbook from `data/`, choose α = 0.60 and 1,000 simulation draws, retain the supplied settings, then compute and export the results. The supplied original workbooks contain a `Simulation` worksheet with the retained numerical draws; the application uses those values for the original 10-criterion, 40-supplier cases when up to 1,000 draws are requested.
 
-To reproduce the complete five-scenario numerical study, execute the application separately for each supplied scenario and retain the corresponding result workbooks.
-
-The recommended reference workflow is:
-
-1. Select the scenario Excel workbook.
-2. Set the membership level to alpha = 0.60.
-3. Set the number of simulation draws to 1,000.
-4. Retain the supplied scenario-specific settings and random-seed configuration.
-5. Select Compute.
-6. Inspect and export the generated results.
-7. Repeat for the remaining scenarios.
-
-The reference membership level is a reporting specification rather than a universally optimal parameter.
+For complete S0–S4 reproduction, including the membership grid, comparator analyses and retained simulations, use the batch workflow in Section 9. The membership level is a reporting specification rather than an empirically optimal parameter. Changing the inputs, settings, dimensions or requested draw count constitutes a different experiment.
 
 ---
 
@@ -332,7 +321,7 @@ The plotted numerical series are embedded in the script. Figure 16 retains all 5
 The original S0–S4 and additional numerical calculations are implemented in `FESMADMIII_App.R`. The batch function `fes_run_supplementary()` uses the same mathematical engine as the interactive application. It runs with standard R for CSV output; Excel regeneration additionally requires `openxlsx`.
 
 ```bash
-Rscript code/FESMADMIII_App.R --supplementary . --excel
+Rscript code/FESMADMIII_App.R --supplementary . --output results/reproduced_supplementary --excel
 ```
 
 Run the command from the repository root. The [reproduction guide](../docs/Reproduction_Guide.md) supplies the equivalent RStudio commands and describes all retained design draws. Additional workbooks are in `supplementary/results/App_Compatible_Inputs/`. All twenty conflicting cases and the first four independent-disruption cases are supplied as workbooks; the complete 100-case design is supplied as compressed CSV input.
@@ -361,20 +350,25 @@ The framework supports transparent supplier evaluation and monitoring. It does n
 
 ## 9. Reproducibility
 
-For reproducible execution, users should retain:
+Run these commands from the **repository root**, rather than from this documentation directory. For complete original-study reproduction, including the six α levels and all 5,000 retained simulations:
 
-- The original scenario workbooks.
-- Fixed normalization anchors.
-- Criterion orientations and preference parameters.
-- The selected membership level.
-- Scenario-specific configuration settings.
-- Simulation draw counts and random seeds.
-- R and package version information.
-- The corresponding version of the computational implementation.
+```bash
+Rscript code/FESMADMIII_App.R --original . --output results/reproduced --excel
+```
 
-The numerical application calculates its primary results from the supplied inputs rather than relying on precomputed manuscript rankings.
+Supplementary analyses:
 
-The separation between numerical computation and graphical reproduction supports independent examination of the framework and transparent interpretation of the reported results.
+```bash
+Rscript code/FESMADMIII_App.R --supplementary . --output results/reproduced_supplementary --excel
+```
+
+Excel export requires `openxlsx`. Omit `--excel` for standard-R CSV execution. These destinations separate new outputs from the supplied reference results; repeated runs replace files in the chosen reproduction folders.
+
+The original workbooks include a `Simulation` worksheet containing the retained draws. The interactive application reads those values for the original 10-criterion, 40-supplier cases when up to 1,000 draws are requested. For other cases or larger draw counts, it can generate a different stream. The batch workflow provides an explicit route to replaying the complete reference experiment. Matching a seed or draw count alone does not establish matching random values.
+
+See the [reproduction guide](../docs/Reproduction_Guide.md) for the equivalent RStudio commands and the retained-draw specifications.
+
+The application recomputes probabilities, entropy quantities, weights, scores, bounds and comparison statistics from the supplied numerical inputs. The standalone script renders embedded numerical series; it does not rerun these calculations.
 
 ---
 
@@ -393,8 +387,10 @@ The computational implementation is distributed under the MIT License.
 See the repository's `LICENSE` file for the applicable terms.
 
 
-### Complete original numerical replay
+### Worked-example calculations
 
-From the repository root, `Rscript code/FESMADMIII_App.R --original .` recomputes all original S0–S4 analyses and 5,000 retained simulations, writing CSV files under `results/reproduced/`. Add `--excel` for the five Excel workbooks. This batch mode uses standard R for CSV execution and the original numerical draws supplied under `supplementary/data/`. In RStudio library mode, use `fes_run_original(root=".", export_excel=TRUE)`.
+The supplementary workflow writes `Worked_Example/Entropy_Extrema.csv` for Online Resource 1, Table S19. It uses full-precision raw inputs and exhaustive vertex enumeration for the three-alternative entropy minimum. This instance-specific exact calculation is distinct from the general minimum-entropy lower certificate.
 
-The supplementary entry point also writes `Worked_Example/Entropy_Extrema.csv` for Online Resource 1, Table S19, using full-precision raw inputs and exhaustive vertex enumeration for the three-alternative minimum.
+## 12. Version-specific citation
+
+The complete R replication package, version 2.1.1, is archived at [10.5281/zenodo.25863973](https://doi.org/10.5281/zenodo.25863973). The version 2.0.0 DOI identifies the original archive only. Record the commit as well when using later repository changes.

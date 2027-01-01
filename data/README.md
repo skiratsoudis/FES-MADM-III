@@ -52,7 +52,7 @@ The mandatory worksheets are:
 | Radii | Nonnegative uncertainty radii defining the symmetric triangular fuzzy performance inputs. |
 | Preferences | Alternative subjective criterion-importance profiles used in sensitivity analysis. |
 
-Additional configuration worksheets, where supplied, specify computational settings and scenario-specific experimental parameters.
+The original S0–S4 workbooks also contain `Readme`, `Simulation` and `Settings` worksheets. `Simulation` stores the retained numerical draws; `Settings` records the computational configuration. Preserve those sheets when reproducing the reference experiment.
 
 All criterion and supplier identifiers must remain consistent across the relevant worksheets.
 
@@ -90,18 +90,25 @@ The supplied datasets are intended for execution with:
 
 `../code/FESMADMIII_App.R`
 
-To reproduce the reference numerical study:
+Run these commands from the **repository root**, rather than from this documentation directory. For complete original-study reproduction, including the six α levels and all 5,000 retained simulations:
 
-1. Launch the FES-MADM III application in RStudio.
-2. Select one scenario workbook.
-3. Set the membership level to alpha = 0.60.
-4. Set the number of simulation draws to 1,000.
-5. Preserve the supplied scenario-specific configuration and random-seed settings.
-6. Execute the computational analysis.
-7. Export the corresponding result workbook.
-8. Repeat the procedure for all five scenarios.
+```bash
+Rscript code/FESMADMIII_App.R --original . --output results/reproduced --excel
+```
 
-The reference computational outputs are provided in the repository's `results/` directory.
+Supplementary analyses:
+
+```bash
+Rscript code/FESMADMIII_App.R --supplementary . --output results/reproduced_supplementary --excel
+```
+
+Excel export requires `openxlsx`. Omit `--excel` for standard-R CSV execution. These destinations separate new outputs from the supplied reference results; repeated runs replace files in the chosen reproduction folders.
+
+The original workbooks include a `Simulation` worksheet containing the retained draws. The interactive application reads those values for the original 10-criterion, 40-supplier cases when up to 1,000 draws are requested. For other cases or larger draw counts, it can generate a different stream. The batch workflow provides an explicit route to replaying the complete reference experiment. Matching a seed or draw count alone does not establish matching random values.
+
+See the [reproduction guide](../docs/Reproduction_Guide.md) for the equivalent RStudio commands and the retained-draw specifications.
+
+The original reference output workbooks are supplied in `../results/`. Compare worksheet content and numerical values rather than binary Excel files.
 
 ---
 
@@ -139,7 +146,7 @@ Application to actual procurement decisions requires independently validated per
 
 These datasets form part of the computational reproducibility package of the FES-MADM III framework, developed within the research programme on information-theoretic multicriteria decision analytics at the Department of Physics, Democritus University of Thrace, Greece.
 
-For citation instructions and version-specific archival information, consult the main repository documentation and the corresponding Zenodo record.
+The complete R replication package, version 2.1.1, is archived at [10.5281/zenodo.25863973](https://doi.org/10.5281/zenodo.25863973). The version 2.0.0 DOI identifies the original archive only. Record the commit as well when using later repository changes.
 
 
 ## Additional numerical design inputs

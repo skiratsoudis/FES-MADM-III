@@ -4,7 +4,7 @@ The public implementation consists of two R files: `code/FESMADMIII_App.R` and `
 
 ## Interactive study
 
-Install the application dependencies listed in `code/README.md`, then Source `code/FESMADMIII_App.R` in RStudio. Load an original workbook from `data/` or an additional case workbook from `supplementary/results/App_Compatible_Inputs/`. The interface, mathematical engine and original simulation workflow are retained.
+Install the application dependencies listed in `code/README.md`, set `options(fes.application.library_only=FALSE)`, then Source `code/FESMADMIII_App.R` in RStudio. Load an original workbook from `data/` or an additional case workbook from `supplementary/results/App_Compatible_Inputs/`. The original workbooks include the retained draws in their `Simulation` worksheet; the application uses them for the original 10-criterion, 40-supplier cases when up to 1,000 draws are requested. Other inputs or larger draw counts can use a newly generated stream.
 
 ## Complete original S0-S4 study
 
@@ -27,23 +27,23 @@ The same application file provides a noninteractive entry point that recomputes 
 For all numerical CSV outputs, using standard R only:
 
 ```bash
-Rscript code/FESMADMIII_App.R --supplementary .
+Rscript code/FESMADMIII_App.R --supplementary . --output results/reproduced_supplementary
 ```
 
 To regenerate the 24 application-compatible workbooks and two consolidated workbooks as well, install the existing application dependency `openxlsx` and add `--excel`:
 
 ```bash
-Rscript code/FESMADMIII_App.R --supplementary . --excel
+Rscript code/FESMADMIII_App.R --supplementary . --output results/reproduced_supplementary --excel
 ```
 
-Choose a separate output directory with `--output path/to/results`. Existing files at that destination are replaced. Original input workbooks are never written by this workflow.
+The commands above write new results under `results/reproduced_supplementary/`, preserving the supplied supplementary references. Choose another destination with `--output path/to/results`. Existing files at the chosen destination are replaced. Original input workbooks are never written by this workflow.
 
 From RStudio, load the functions without starting the interactive interface, then execute the same workflow:
 
 ```r
 options(fes.application.library_only=TRUE)
 source("code/FESMADMIII_App.R", encoding="UTF-8")
-fes_run_supplementary(root=".", export_excel=TRUE)
+fes_run_supplementary(root=".", output="results/reproduced_supplementary", export_excel=TRUE)
 ```
 
 Restore `options(fes.application.library_only=FALSE)` before sourcing the application for interactive use.
@@ -91,4 +91,4 @@ Rscript code/FESMADMIII_Figures_Standalone.R fes_figures_2_16 pdf
 
 The experiments assess methodological consequences under declared synthetic inputs, preferences, anchors and sampling laws. Rank concordance does not establish empirical accuracy. Conditional simulation frequencies are not empirical success probabilities or fuzzy membership grades. Outer interval overlap alone establishes neither reversibility nor joint attainability of every enclosed rank. Computation uses floating-point arithmetic rather than directed-rounding interval arithmetic.
 
-The DOI 10.5281/zenodo.24664497 identifies the original v2.0.0 archive. Cite the repository commit used for the current supplementary implementation until a version-specific archival identifier is assigned. Historical releases remain available under their existing version identifiers.
+The complete R replication package, version 2.1.1, is archived at [10.5281/zenodo.25863973](https://doi.org/10.5281/zenodo.25863973). The version 2.0.0 DOI identifies the original archive only. Record the commit as well when using later repository changes.

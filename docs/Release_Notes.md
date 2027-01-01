@@ -7,7 +7,7 @@ The application now includes the `fes_run_supplementary()` batch entry point, us
 
 In the complementary-pair benchmark, CRITIC-TOPSIS produces constant closeness of 0.5 and therefore no discriminating ranking. The current comparison table marks its unique leaders and rank correlations undefined, correcting the earlier rounding-sensitive statistics. Other comparator results and the FES-MADM III rankings are retained. Figure 16 identifies this comparator as undefined for that design.
 
-The original v2.0.0 archive remains identified by its original DOI; use the current repository commit for the additional implementation until a separate archival identifier is assigned.
+The complete R replication package, version 2.1.1, is archived at [10.5281/zenodo.25863973](https://doi.org/10.5281/zenodo.25863973). The version 2.0.0 DOI identifies the original archive only. Record the commit as well when using later repository changes.
 
 ---
 

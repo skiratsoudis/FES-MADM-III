@@ -159,19 +159,27 @@ Simulation frequencies are conditional on the adopted sampling assumptions and s
 
 The original reference calculations are implemented in `../code/FESMADMIII_App.R`, with input workbooks in `../data/`.
 
-To reproduce them:
+Run these commands from the **repository root**, rather than from this documentation directory. For complete original-study reproduction, including the six α levels and all 5,000 retained simulations:
 
-1. Launch the computational application in RStudio.
-2. Import the corresponding scenario input workbook.
-3. Select the reference membership level of alpha = 0.60.
-4. Set the simulation size to 1,000 realizations.
-5. Preserve the supplied scenario-specific parameters and stored simulation configuration.
-6. Execute the computational workflow and export the result workbook.
-7. Compare it with the corresponding archived reference workbook.
+```bash
+Rscript code/FESMADMIII_App.R --original . --output results/reproduced --excel
+```
 
-Comparisons should account for numerical precision, software versions and the prescribed simulation configuration. The alpha-grid outputs use the membership levels stored in the input settings.
+Supplementary analyses:
 
-### 8.2. Additional Numerical Results — Version 2.1.0
+```bash
+Rscript code/FESMADMIII_App.R --supplementary . --output results/reproduced_supplementary --excel
+```
+
+Excel export requires `openxlsx`. Omit `--excel` for standard-R CSV execution. These destinations separate new outputs from the supplied reference results; repeated runs replace files in the chosen reproduction folders.
+
+The original workbooks include a `Simulation` worksheet containing the retained draws. The interactive application reads those values for the original 10-criterion, 40-supplier cases when up to 1,000 draws are requested. For other cases or larger draw counts, it can generate a different stream. The batch workflow provides an explicit route to replaying the complete reference experiment. Matching a seed or draw count alone does not establish matching random values.
+
+See the [reproduction guide](../docs/Reproduction_Guide.md) for the equivalent RStudio commands and the retained-draw specifications.
+
+Compare regenerated numerical tables with the supplied workbooks. Allow for floating-point arithmetic and reporting precision; binary workbook identity is not required. The alpha-grid outputs use the membership levels stored in the input settings.
+
+### 8.2. Additional Numerical Results — Version 2.1.1
 
 Additional numerical outputs are directly available in [supplementary/results/](../supplementary/results/). The paths in the following table are relative to `supplementary/`.
 
@@ -248,4 +256,4 @@ Practical application requires independently validated data, justified decision 
 
 These computational outputs form part of the reproducibility package of the FES-MADM III framework, developed within the research programme on information-theoretic multicriteria decision analytics at the Department of Physics, Democritus University of Thrace, Greece.
 
-For scientific citation, licensing information, and version-specific archival metadata, consult the main repository documentation and the corresponding Zenodo record.
+The complete R replication package, version 2.1.1, is archived at [10.5281/zenodo.25863973](https://doi.org/10.5281/zenodo.25863973). The version 2.0.0 DOI identifies the original archive only. Record the commit as well when using later repository changes.
