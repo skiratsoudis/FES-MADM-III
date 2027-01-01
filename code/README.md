@@ -262,7 +262,7 @@ Figure 1 is the separate methodological workflow diagram.
 
 - R version 4.0 or later.
 - No additional R packages.
-- No external input workbooks, Python or network connection.
+- No external input workbooks or network connection.
 - Cairo support is required for SVG export.
 
 These requirements concern the standalone plotting script. The Decision Studio dependencies are listed in Section 3.1.
@@ -329,9 +329,15 @@ The optional arguments are the output directory, format (`pdf`, `png`, `svg` or 
 
 The plotted numerical series are embedded in the script. Figure 16 retains all 5,000 original-scenario and 20,000 conflicting-case random-weight observations, stored losslessly in compact form. The script renders the reported results and does not re-estimate the decision model.
 
-The original S0–S4 numerical calculations are implemented in `FESMADMIII_App.R`. The additional numerical experiments and their complete reproduction instructions are provided in the [v2.1.0 computational package](../FESMADMIII_v2.1.0_Public.zip?raw=true). After extracting it, consult its `README.md` and `docs/Experiment_Map.md` for anchor sensitivity, independent disruptions, conflicting criteria, random-weight references, scenario rules, criterion decomposition and decision examples.
+The original S0–S4 and additional numerical calculations are implemented in `FESMADMIII_App.R`. The batch function `fes_run_supplementary()` uses the same mathematical engine as the interactive application. It runs with standard R for CSV output; Excel regeneration additionally requires `openxlsx`.
 
-The original R application can load the additional workbooks in the package's `results/App_Compatible_Inputs/` directory. The supplied case workbooks comprise twenty conflicting-criterion cases and the first four independent-disruption cases; all 100 independent cases are reproducible from the disclosed seed and analysis code.
+```bash
+Rscript code/FESMADMIII_App.R --supplementary . --excel
+```
+
+Run the command from the repository root. The [reproduction guide](../docs/Reproduction_Guide.md) supplies the equivalent RStudio commands and describes all retained design draws. Additional workbooks are in `supplementary/results/App_Compatible_Inputs/`. All twenty conflicting cases and the first four independent-disruption cases are supplied as workbooks; the complete 100-case design is supplied as compressed CSV input.
+
+To load the mathematical and batch functions without constructing the Shiny interface, set `options(fes.application.library_only=TRUE)` before sourcing the application. Restore the option to `FALSE` before normal interactive use.
 
 ---
 
@@ -385,3 +391,10 @@ For scientific attribution, archival information, and citation instructions, con
 The computational implementation is distributed under the MIT License.
 
 See the repository's `LICENSE` file for the applicable terms.
+
+
+### Complete original numerical replay
+
+From the repository root, `Rscript code/FESMADMIII_App.R --original .` recomputes all original S0–S4 analyses and 5,000 retained simulations, writing CSV files under `results/reproduced/`. Add `--excel` for the five Excel workbooks. This batch mode uses standard R for CSV execution and the original numerical draws supplied under `supplementary/data/`. In RStudio library mode, use `fes_run_original(root=".", export_excel=TRUE)`.
+
+The supplementary entry point also writes `Worked_Example/Entropy_Extrema.csv` for Online Resource 1, Table S19, using full-precision raw inputs and exhaustive vertex enumeration for the three-alternative minimum.

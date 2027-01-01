@@ -112,7 +112,7 @@ The workflow distinguishes exact bounded-simplex extrema, certified conservative
 
 Detailed mathematical documentation is provided in:
 
-[Methodological Framework](docs/Methodology_Summary.md)
+[Methodological Framework](Methodology_Summary.md)
 
 ---
 
@@ -188,10 +188,10 @@ FES-MADM-III/
 
 | Directory | Description |
 | --- | --- |
-| [code/](code/) | Executable implementation and computational instructions |
-| [data/](data/) | Structured scenario datasets and modeling parameters |
-| [results/](results/) | Reference numerical results and robustness outputs |
-| [docs/](docs/) | Scientific, methodological, and version-specific documentation |
+| [code/](../code/) | Executable implementation and computational instructions |
+| [data/](../data/) | Structured scenario datasets and modeling parameters |
+| [results/](../results/) | Reference numerical results and robustness outputs |
+| [docs/](./) | Scientific, methodological, and version-specific documentation |
 
 ---
 
@@ -322,7 +322,7 @@ Repeat the procedure for all five scenarios to reproduce the complete reference 
 
 Detailed operational instructions are provided in:
 
-[Computational Implementation and User Guide](code/README.md)
+[Computational Implementation and User Guide](../code/README.md)
 
 ---
 
@@ -430,7 +430,7 @@ https://doi.org/10.5281/zenodo.19651093
 
 Version history and methodological changes are documented in:
 
-[Release Notes](docs/Release_Notes.md)
+[Release Notes](Release_Notes.md)
 
 ---
 
@@ -438,7 +438,7 @@ Version history and methodological changes are documented in:
 
 The computational implementation is distributed under the MIT License.
 
-See the [LICENSE](LICENSE) file for the applicable terms.
+See the [LICENSE](../LICENSE) file for the applicable terms.
 
 ---
 
@@ -449,3 +449,8 @@ FES-MADM III advances the integration of information theory and fuzzy multicrite
 Its methodological significance lies in extending conventional ranking generation toward a structured characterization of decision uncertainty, informational discrimination, methodological sensitivity, and comparative decision stability.
 
 The framework provides a mathematically grounded and computationally accessible foundation for further research in information-theoretic decision analytics, uncertainty quantification, robust multicriteria evaluation, and scenario-based decision support.
+
+
+## Current numerical reproduction
+
+The [reproduction guide](Reproduction_Guide.md) documents the integrated R application batch entry point, full-precision retained input draws, additional Excel exports and constant-score comparator interpretation. The [experiment map](Experiment_Map.md) links additional outputs to manuscript locations. The public implementation consists of the application and the standalone Figures 2–16 R script.

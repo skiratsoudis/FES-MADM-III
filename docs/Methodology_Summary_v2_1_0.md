@@ -394,8 +394,8 @@ The repository architecture comprises:
 | `code/` | Executable analytical application and standalone figure-generation script. |
 | `results/` | Scenario-specific reference computational outputs. |
 | `docs/` | Methodological, technical, and version-specific documentation. |
-| `verification/` | Entropy-bound numerical verification and the small worked example. |
-| `FESMADMIII_v2.1.0_Public.zip` | Complete additional analyses, input workbooks, full-precision results, original materials and reproduction instructions. |
+| `supplementary/data/` | Full-precision additional input matrices, retained stochastic design draws and the small worked example. |
+| `supplementary/results/` | Additional numerical CSV outputs and application-compatible workbooks. |
 
 The principal computational implementation is provided through:
 
@@ -415,9 +415,11 @@ From the repository root:
 source("code/FESMADMIII_Figures_Standalone.R", encoding="UTF-8")
 ```
 
-`fes_plot(14)` displays an individual image. `fes_export(format="pdf")` exports fifteen PDFs; `fes_export(format="all", dpi=300)` exports 45 PDF/PNG/SVG files. SVG requires Cairo support. No additional R packages, input workbooks, Python or network connection are required for the standalone plotting script.
+`fes_plot(14)` displays an individual image. `fes_export(format="pdf")` exports fifteen PDFs; `fes_export(format="all", dpi=300)` exports 45 PDF/PNG/SVG files. SVG requires Cairo support. No additional R packages, input workbooks or network connection are required for the standalone plotting script.
 
-The [v2.1.0 computational package](../FESMADMIII_v2.1.0_Public.zip?raw=true) contains the additional executable numerical analyses, 24 application-compatible case workbooks, full-precision results and typed records for regenerating 26 Excel workbooks. All twenty conflicting cases and the first four independent-disruption cases are supplied as application-compatible workbooks; all 100 independent cases are reproducible from the disclosed seed. The package README and `docs/Experiment_Map.md` provide the complete workflows and file mapping.
+The current integrated R application recomputes the additional numerical analyses from the complete design inputs under `supplementary/data/`. Twenty conflicting cases and the first four independent-disruption cases are also supplied as application-compatible workbooks. The batch entry point recomputes all 100 independent cases and 25,000 random-weight comparisons; `--excel` additionally regenerates the 26 additional workbooks. The [reproduction guide](Reproduction_Guide.md) provides commands, dependencies and the complete input specifications. Retained PCG64 seeds identify the original design streams; exact R reproduction reads their supplied draws rather than substituting a different random-number generator.
+
+In the complementary-pair benchmark, CRITIC gives equal within-pair weights and TOPSIS closeness is constant at 0.5. No unique ranking or rank correlation is defined for that comparator in this design; the current supplementary table records those quantities as undefined rather than interpreting rounding differences as orderings.
 
 The separation between numerical model execution and graphical reproduction supports computational transparency, methodological inspection, and efficient scientific dissemination.
 

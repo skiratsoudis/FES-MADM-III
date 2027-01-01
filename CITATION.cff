@@ -3,7 +3,7 @@ cff-version: 1.2.0
 
 message: "If you use FES-MADM III in your research or applied work, please cite this computational framework."
 
-title: "FES-MADM III: An Interval-Aware Information-Theoretic Framework for Multicriteria Decision Analysis"
+title: "FES-MADM III: R replication package for scenario-based supplier ranking with interval entropy certificates"
 
 type: software
 
@@ -12,7 +12,7 @@ authors:
     given-names: "Sideris"
     affiliation: "Department of Physics, Democritus University of Thrace, Greece"
 
-version: "2.1.0"
+version: "2.1.1"
 
 license: MIT
 

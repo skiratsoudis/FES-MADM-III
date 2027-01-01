@@ -1,6 +1,16 @@
 
 # FES-MADM III | Release Notes
 
+## Version 2.1.1 — Integrated R Reproduction
+
+The application now includes the `fes_run_supplementary()` batch entry point, using the existing mathematical engine for the additional numerical experiments. The complete numerical inputs and retained stochastic design draws are distributed directly under `supplementary/data/`; outputs and application-compatible workbooks are under `supplementary/results/`. The public software consists of the application and the standalone Figures 2–16 R script. See [Reproduction_Guide.md](Reproduction_Guide.md) for CSV execution, Excel regeneration and RStudio usage.
+
+In the complementary-pair benchmark, CRITIC-TOPSIS produces constant closeness of 0.5 and therefore no discriminating ranking. The current comparison table marks its unique leaders and rank correlations undefined, correcting the earlier rounding-sensitive statistics. Other comparator results and the FES-MADM III rankings are retained. Figure 16 identifies this comparator as undefined for that design.
+
+The original v2.0.0 archive remains identified by its original DOI; use the current repository commit for the additional implementation until a separate archival identifier is assigned.
+
+---
+
 ## Version 2.0.0 — Major Scientific and Computational Revision
 
 ### Overview

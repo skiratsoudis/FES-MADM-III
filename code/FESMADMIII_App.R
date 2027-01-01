@@ -223,7 +223,15 @@ fes_benchmarks <- function(x,anchors,alpha=.6) {
   aa<-sweep(sweep(V,2,apply(V,2,max),function(v,b)b-v),2,apply(V,2,function(v)diff(range(v))),'/')*rep(w,each=nrow(V))
   SS<-rowSums(aa);RR<-apply(aa,1,max);Q<-.5*(SS-min(SS))/diff(range(SS))+.5*(RR-min(RR))/diff(range(RR))
   ans[['VIKOR v .5']]<--Q;fv<-fes_fuzzy_vikor(l,mid,u,w);ans[[paste0('Fuzzy VIKOR alpha ',alpha_label)]]<--fv$crisp
-  summary<-do.call(rbind,lapply(names(ans),function(name){v<-ans[[name]];sim<-fes_rank_similarity(primary$scores,v);data.frame(method=name,winner=colnames(x$center)[which.max(v)],Spearman=sim[1],Kendall=sim[2],WS=sim[3],row.names=NULL)}))
+  # Constant comparator scores carry no supplier-ranking information.
+  constant <- vapply(ans,function(v)diff(range(v))<=1e-12,logical(1))
+  for(name in names(ans)[constant])ans[[name]][] <- mean(ans[[name]])
+  summary<-do.call(rbind,lapply(names(ans),function(name){
+    v<-ans[[name]]
+    sim<-if(constant[[name]])c(Spearman=NA_real_,Kendall=NA_real_,WS=NA_real_)else fes_rank_similarity(primary$scores,v)
+    data.frame(method=name,winner=if(constant[[name]])NA_character_ else colnames(x$center)[which.max(v)],
+      Spearman=sim[1],Kendall=sim[2],WS=sim[3],row.names=NULL)
+  }))
   list(values=ans,summary=summary,fuzzy_vikor=fv)
 }
 
@@ -322,7 +330,7 @@ fes_wilson <- function(p,n) {
 }
 
 fes_suite <- function(x, anchors, profiles, settings=list(), alpha=.6, number_draws=1000L,
-                      seed=4602026L, workbook=NULL, progress=NULL) {
+                      seed=4602026L, workbook=NULL, progress=NULL, uniforms=NULL) {
   tick<-function(text){if(is.function(progress))progress(text)}
   evaluate<-function(y=x,a=alpha,...) fes_evaluate(y$center,y$radius,y$subjective,
             y$subjective_radius,y$orientation,a,anchors,...)
@@ -454,7 +462,9 @@ fes_suite <- function(x, anchors, profiles, settings=list(), alpha=.6, number_dr
                                      certified_pairs=certified)
   tick('Simulation')
   nr<-nrow(x$center);nc<-ncol(x$center)
-  uu<-fes_get_uniforms(workbook,as.integer(number_draws),nr,nc,seed)
+  uu<-if(is.null(uniforms))fes_get_uniforms(workbook,as.integer(number_draws),nr,nc,seed)else uniforms
+  if(!is.matrix(uu)||nrow(uu)<number_draws||ncol(uu)!=nr*nc+nr||
+     any(!is.finite(uu))||any(uu<0)||any(uu>=1))stop("Invalid retained simulation inputs.")
   all_score<-matrix(NA_real_,number_draws,nc,dimnames=list(NULL,colnames(x$center)))
   all_rank<-matrix(NA_integer_,number_draws,nc,dimnames=list(NULL,colnames(x$center)))
   for(t in seq_len(number_draws)){
@@ -855,6 +865,400 @@ fes_plot_card <- function(id,title,height="470px"){
             shiny::plotOutput(id,height=height,width="100%"))
 }
 
+# Supplementary numerical experiments use the same mathematical engine as the
+# interactive application. Retained design draws are explicit numerical inputs.
+fes_supp_read_csv <- function(path) {
+  con <- if(grepl("\\.gz$",path))gzfile(path,"rt")else file(path,"rt")
+  on.exit(close(con),add=TRUE)
+  utils::read.csv(con,stringsAsFactors=FALSE,check.names=FALSE)
+}
+
+fes_supp_write_csv <- function(x,path) {
+  dir.create(dirname(path),recursive=TRUE,showWarnings=FALSE)
+  z <- x
+  for(j in seq_along(z))if(is.numeric(z[[j]]))
+    z[[j]] <- vapply(z[[j]],function(v)if(is.na(v))NA_character_ else sprintf("%.17g",v),character(1))
+  utils::write.csv(z,path,row.names=FALSE,na="",fileEncoding="UTF-8")
+}
+
+fes_supp_bind <- function(rows) {
+  columns <- unique(unlist(lapply(rows,names),use.names=FALSE))
+  do.call(rbind,lapply(rows,function(r){
+    r <- as.data.frame(r,stringsAsFactors=FALSE,check.names=FALSE)
+    for(name in setdiff(columns,names(r)))r[[name]]<-NA
+    r[,columns,drop=FALSE]
+  }))
+}
+
+fes_supp_case <- function(directory,scenario) {
+  read <- function(suffix)fes_supp_read_csv(file.path(directory,paste0(scenario,"_",suffix,".csv")))
+  c <- read("center");r <- read("radius");k <- read("criteria")
+  if(!identical(c$Criterion,k$Criterion)||!identical(r$Criterion,k$Criterion)||
+     !identical(names(c),names(r)))stop("Inconsistent supplementary criterion or supplier identifiers.")
+  C <- as.matrix(c[,-1,drop=FALSE]);R <- as.matrix(r[,-1,drop=FALSE])
+  rownames(C)<-rownames(R)<-k$Criterion
+  list(center=C,radius=R,subjective=k$Subjective_Center,subjective_radius=k$Subjective_Radius,
+       orientation=k$Type,scenario=scenario,
+       anchors=list(lower=k$Anchor_Lower,upper=k$Anchor_Upper))
+}
+
+fes_supp_evaluate <- function(x,alpha=.6,normalization="linear",margin=.01,relative=FALSE) {
+  fes_evaluate(x$center,x$radius,x$subjective,x$subjective_radius,
+      x$orientation,alpha,x$anchors,normalization,margin,relative)
+}
+
+fes_supp_top <- function(x,r) {
+  ix <- order(-r$scores,seq_along(r$scores))
+  list(leader=colnames(x$center)[ix[1]],runner_up=colnames(x$center)[ix[2]],
+       gap=unname(r$scores[ix[1]]-r$scores[ix[2]]))
+}
+
+fes_supp_workbook <- function(sheets,path) {
+  if(!requireNamespace("openxlsx",quietly=TRUE))stop("Excel export requires the application dependency openxlsx.")
+  dir.create(dirname(path),recursive=TRUE,showWarnings=FALSE)
+  wb <- openxlsx::createWorkbook()
+  header <- openxlsx::createStyle(textDecoration="bold",fgFill="#F2F2F2",wrapText=TRUE)
+  for(name in names(sheets)) {
+    openxlsx::addWorksheet(wb,name,gridLines=FALSE)
+    openxlsx::writeData(wb,name,sheets[[name]],colNames=name!="Readme",rowNames=FALSE)
+    openxlsx::addStyle(wb,name,header,rows=1,cols=seq_len(ncol(sheets[[name]])),gridExpand=TRUE)
+    openxlsx::setColWidths(wb,name,cols=seq_len(ncol(sheets[[name]])),widths=20)
+    if(nrow(sheets[[name]])>12)openxlsx::freezePane(wb,name,firstActiveRow=2,firstActiveCol=2)
+  }
+  openxlsx::saveWorkbook(wb,path,overwrite=TRUE)
+}
+
+fes_supp_case_sheets <- function(x) {
+  matrix_frame <- function(A)data.frame(Criterion=rownames(A),A,check.names=FALSE,row.names=NULL)
+  prefs <- as.data.frame(as.list(x$subjective),check.names=FALSE);names(prefs)<-rownames(x$center)
+  list(Readme=data.frame(Field=c("FES-MADM III","Scenario","Data"),
+         Value=c("Synthetic stress input",x$scenario,"Methodological benchmark; synthetic observations")),
+       Criteria=data.frame(Criterion=rownames(x$center),Type=x$orientation,
+         Subjective_Center=x$subjective,Subjective_Radius=x$subjective_radius,
+         Anchor_Lower=x$anchors$lower,Anchor_Upper=x$anchors$upper),
+       Centers=matrix_frame(x$center),Radii=matrix_frame(x$radius),
+       Preferences=data.frame(Profile="reference",prefs,check.names=FALSE),
+       Settings=data.frame(Parameter=c("Comparison_first","Comparison_second","Alpha_grid"),
+         Value=c("S21","S32","0,0.2,0.4,0.6,0.8,1")))
+}
+
+fes_supp_reconstruct <- function(cases,output) {
+  b<-cases[[1]];C<-b$center;R<-b$radius
+  q<-(cases[[2]]$center[6,]-C[6,]-4)/6
+  stopifnot(all(q>=-1e-12),all(q<=1+1e-12))
+  rules<-list(
+    S1=rbind(c(1,.10,.20,100),c(2,.20,.15,NA),c(3,-.10,-.05,NA),c(5,-.08,-.06,NA),
+      c(7,.08,.10,980),c(8,.06,.12,980),c(9,-.08,-.06,NA),c(10,.35,.15,NA)),
+    S2=rbind(c(2,.05,0,NA),c(3,-.15,-.05,NA),c(9,-.12,-.05,NA),c(10,.45,.10,NA)),
+    S3=rbind(c(4,-.20,-.05,NA),c(7,.20,.12,1000),c(8,.18,.12,1000),c(9,-.15,-.06,NA),c(10,.25,.15,NA)),
+    S4=rbind(c(3,-.08,-.04,NA),c(5,-.15,-.07,NA),c(7,.10,.10,1000),c(10,.20,.10,NA)))
+  factors<-c(S1=1.45,S2=1.55,S3=1.5,S4=1.35)
+  additive<-list(S1=c(4,6),S2=c(6,8),S4=c(3,7));formulas<-checks<-list()
+  for(s in names(rules)) {
+    cc<-C;rr<-R
+    for(k in seq_len(nrow(rules[[s]]))) {
+      rule<-rules[[s]][k,];j<-rule[1];v<-C[j,]*(1+rule[2]+rule[3]*q)
+      if(!is.na(rule[4]))v<-pmin(v,rule[4])
+      cc[j,]<-v;rr[j,]<-R[j,]*factors[s]
+      f<-sprintf("c * (1 + (%g) + (%g) * q)",rule[2],rule[3])
+      if(!is.na(rule[4]))f<-paste0(f,sprintf(", capped at %g",rule[4]))
+      formulas[[length(formulas)+1]]<-list(scenario=s,criterion=rownames(C)[j],formula=f)
+    }
+    if(s%in%names(additive)) {
+      a<-additive[[s]];cc[6,]<-C[6,]+a[1]+a[2]*q;rr[6,]<-R[6,]*factors[s]
+      formulas[[length(formulas)+1]]<-list(scenario=s,criterion="X6",formula=sprintf("c + %g + %g * q",a[1],a[2]))
+    }
+    if(s=="S4") {
+      cc[1,]<-C[1,]+.18*(C[1,]-median(C[1,]));rr[1,]<-R[1,]*factors[s]
+      formulas[[length(formulas)+1]]<-list(scenario=s,criterion="X1",formula="c + 0.18 * (c - median_S0_X1)")
+    }
+    target<-cases[[match(s,vapply(cases,`[[`,character(1),"scenario"))]]
+    ec<-max(abs(cc-target$center));er<-max(abs(rr-target$radius))
+    stopifnot(ec<1e-10,er<1e-10)
+    checks[[length(checks)+1]]<-list(scenario=s,max_center_error=ec,max_radius_error=er)
+    for(name in c("Centers","Radii")) {
+      A<-if(name=="Centers")cc else rr
+      fes_supp_write_csv(data.frame(Criterion=rownames(A),A,check.names=FALSE,row.names=NULL),
+        file.path(output,"reconstructed_originals",paste0(s,"_",name,".csv")))
+    }
+  }
+  full<-fes_supp_bind(checks)
+  list(Recovered_Severity=data.frame(supplier=colnames(C),q=unname(q)),
+       Recovered_Centre_Formula=fes_supp_bind(formulas))
+}
+
+fes_supp_worked_example <- function(input,output) {
+  d<-fes_supp_read_csv(input)
+  C<-cbind(A=d$A_center,B=d$B_center,C=d$C_center)
+  R<-cbind(A=d$A_radius,B=d$B_radius,C=d$C_radius)
+  rownames(C)<-rownames(R)<-d$Criterion
+  r<-fes_evaluate(C,R,d$Subjective_Center,d$Subjective_Radius,d$Type,d$Alpha[1],
+      list(lower=d$Anchor_Lower,upper=d$Anchor_Upper))
+  tables<-fes_tables(r,"Three-supplier worked example")
+  z<-tables$normalized;p<-tables$probabilities;k<-tables$criteria
+  tables$Table_S20a<-data.frame(Criterion=match(z$criterion,d$Criterion),Alternative=z$supplier,
+    Raw_lower=z$raw_lower,Raw_upper=z$raw_upper,Utility_lower=z$utility_lower,Utility_upper=z$utility_upper,
+    Probability_lower=p$lower,Probability_upper=p$upper,p_star=p$representative)
+  tables$Table_S20b<-data.frame(Criterion=seq_len(nrow(d)),SBJ_lower=k$w_subjective_lower,
+    SBJ_upper=k$w_subjective_upper,OBJ_lower=k$w_objective_lower,OBJ_upper=k$w_objective_upper,
+    INT_lower=k$w_integrated_lower,INT_upper=k$w_integrated_upper,INT_star=k$w,
+    h_operational=k$h_operational,ICI=k$ICI)
+  extrema<-lapply(seq_len(nrow(C)),function(j) {
+    l<-r$pl[j,];u<-r$pu[j,];n<-length(l);values<-numeric()
+    for(k in seq_len(n)) {
+      others<-setdiff(seq_len(n),k)
+      patterns<-expand.grid(rep(list(c(FALSE,TRUE)),length(others)))
+      for(h in seq_len(nrow(patterns))) {
+        p<-l;p[others]<-ifelse(as.logical(patterns[h,]),u[others],l[others]);p[k]<-1-sum(p[others])
+        if(p[k]>=l[k]-1e-12&&p[k]<=u[k]+1e-12)values<-c(values,fes_entropy(p)/log2(n))
+      }
+    }
+    if(!length(values))stop("The worked-example simplex has no enumerated vertex.")
+    data.frame(criterion=rownames(C)[j],lower_certificate=r$entropy[j,1],
+      exact_minimum=min(values),feasible_candidate=r$entropy[j,2],exact_maximum=r$entropy[j,3])
+  })
+  tables$Entropy_Extrema<-do.call(rbind,extrema)
+  for(name in names(tables))fes_supp_write_csv(tables[[name]],file.path(output,paste0(name,".csv")))
+  invisible(tables)
+}
+
+fes_run_supplementary <- function(root=".",output=file.path(root,"supplementary/results"),export_excel=FALSE) {
+  input<-file.path(root,"supplementary/data")
+  if(!dir.exists(input))stop("Supply the extracted repository root containing supplementary/data.")
+  if(export_excel&&!requireNamespace("openxlsx",quietly=TRUE))stop("Install openxlsx before requesting Excel export.")
+  cases<-lapply(paste0("S",0:4),function(s)fes_supp_case(input,s))
+  frames<-list();save<-function(name,rows) {
+    d<-if(is.data.frame(rows))rows else fes_supp_bind(rows)
+    frames[[name]]<<-d;fes_supp_write_csv(d,file.path(output,paste0(name,".csv")));d
+  }
+  rho<-function(a,b)suppressWarnings(cor(a,b,method="spearman"))
+  top<-fes_supp_top;ev<-fes_supp_evaluate
+  baseline<-pair<-weights<-norm<-refs<-list()
+  for(x in cases) {
+    message("Computing original scenario ",x$scenario)
+    r<-ev(x);refs[[x$scenario]]<-r;i<-21;j<-32
+    baseline[[length(baseline)+1]]<-c(list(scenario=x$scenario),top(x,r),
+      list(S21_rank_lower=r$rank_lower[i],S21_rank_upper=r$rank_upper[i],
+        S32_rank_lower=r$rank_lower[j],S32_rank_upper=r$rank_upper[j]))
+    for(k in seq_len(nrow(x$center))) {
+      delta<-r$W[k]*(r$P[k,i]-r$P[k,j])
+      pair[[length(pair)+1]]<-list(scenario=x$scenario,criterion=rownames(x$center)[k],
+        subjective=x$subjective[k],weight=r$W[k],p_S21=r$P[k,i],p_S32=r$P[k,j],
+        contribution=delta,share_of_net_gap=unname(delta/(r$scores[i]-r$scores[j])))
+      weights[[length(weights)+1]]<-list(scenario=x$scenario,criterion=rownames(x$center)[k],
+        declared_importance=x$subjective[k],integrated_weight=r$W[k],weight_ratio=r$W[k]/x$subjective[k],
+        diversification_lower=r$diversification_lower[k],diversification_upper=r$diversification_upper[k],
+        integrated_lower=r$wl[k],integrated_upper=r$wu[k])
+    }
+    for(relative in c(FALSE,TRUE))for(margin in if(relative)c(.001,.01,.1)else c(.01,.1,1,5,10)) {
+      z<-ev(x,normalization="ratio",margin=margin,relative=relative)
+      norm[[length(norm)+1]]<-c(list(scenario=x$scenario,margin=margin,relative=relative),top(x,z),list(Spearman=rho(r$scores,z$scores)))
+    }
+  }
+  save("Baseline_Summary",baseline);save("S21_S32_Decomposition",pair)
+  save("Weight_Amplification",weights);save("Shifted_Ratio",norm)
+  anchor_rows<-list()
+  for(mult in c(1,1.5,2))for(pad in c(.01,.05,.1)) {
+    anchors<-fes_frozen_anchors(cases,mult,pad)
+    for(x in cases) {
+      y<-x;y$anchors<-anchors;r<-ev(y)
+      anchor_rows[[length(anchor_rows)+1]]<-c(list(scenario=x$scenario,radius_multiplier=mult,
+        padding=pad,reference=mult==2&&pad==.1),top(y,r),list(Spearman=rho(refs[[x$scenario]]$scores,r$scores),S21_minus_S32=unname(r$scores[21]-r$scores[32])))
+    }
+  }
+  save("Anchor_Sensitivity",anchor_rows)
+  s0<-cases[[1]];base<-refs$S0;ids<-colnames(s0$center);criteria<-rownames(s0$center)
+  scenario_rules<-cell_rules<-list()
+  for(x in cases[-1]) {
+    dc<-x$center-s0$center;dr<-x$radius/s0$radius
+    for(j in seq_along(criteria)) {
+      if(max(abs(dc[j,]))>1e-10||max(abs(dr[j,]-1))>1e-10)
+        scenario_rules[[length(scenario_rules)+1]]<-list(scenario=x$scenario,criterion=criteria[j],
+          min_radius_ratio=min(dr[j,]),max_radius_ratio=max(dr[j,]),centre_delta_min=min(dc[j,]),
+          centre_delta_max=max(dc[j,]),signed_delta_baseline_rho=if(diff(range(dc[j,]))>1e-12)rho(dc[j,],base$scores)else NA_real_)
+      for(i in seq_along(ids))cell_rules[[length(cell_rules)+1]]<-list(scenario=x$scenario,criterion=criteria[j],supplier=ids[i],centre_delta=dc[j,i],radius_ratio=dr[j,i])
+    }
+    D<-dc[apply(abs(dc),1,max)>1e-10,,drop=FALSE];singular<-svd(D,nu=0,nv=0)$d
+    severity<-colMeans(D<-sweep(abs(D),1,apply(abs(D),1,max)+1e-300,"/"))
+    scenario_rules[[length(scenario_rules)+1]]<-list(scenario=x$scenario,criterion="ALL_CHANGED",
+      first_singular_energy=singular[1]^2/sum(singular^2),severity_baseline_rho=rho(severity,base$scores))
+  }
+  save("Recovered_Scenario_Structure",scenario_rules);save("Original_Scenario_Deltas",cell_rules)
+  reconstruction<-fes_supp_reconstruct(cases,output)
+  for(name in names(reconstruction))save(name,reconstruction[[name]])
+  save("Severity_Association",list(list(severity_definition="Recovered common supplier factor q",
+    Spearman=rho(reconstruction$Recovered_Severity$q,base$scores))))
+  reference_weights<-fes_supp_read_csv(file.path(input,"Original_Reference_Weights.csv.gz"))
+  null_rows<-correlation_rows<-list()
+  weight_result<-function(x,r,W,field) {
+    if(nrow(W)!=1000||!identical(W$draw,seq_len(1000)))stop("Reference draws are incomplete or out of order.")
+    M<-as.matrix(W[,criteria,drop=FALSE])
+    if(any(!is.finite(M))||any(M<0)||max(abs(rowSums(M)-1))>1e-12)stop("Invalid reference weights.")
+    values<-M%*%r$P
+    out<-data.frame(id=x$scenario,draw=W$draw,
+      Spearman=apply(values,1,function(v)rho(r$scores,v)),leader=ids[max.col(values,ties.method="first")])
+    names(out)[1]<-field;out
+  }
+  for(x in cases) {
+    r<-refs[[x$scenario]];v<-(r$normalized$lower+r$normalized$upper)/2
+    for(j in 1:9)for(k in (j+1):10)correlation_rows[[length(correlation_rows)+1]]<-list(
+      scenario=x$scenario,criterion1=criteria[j],criterion2=criteria[k],pearson=cor(v[j,],v[k,]),spearman=rho(v[j,],v[k,]))
+    null_rows[[length(null_rows)+1]]<-weight_result(x,r,reference_weights[reference_weights$scenario==x$scenario,],"scenario")
+  }
+  save("Oriented_Correlations",correlation_rows);save("Random_Weight_Null",do.call(rbind,null_rows))
+  message("Computing 100 independently assigned disruption cases")
+  design<-fes_supp_read_csv(file.path(input,"Independent_Design.csv.gz"))
+  width<-s0$anchors$upper-s0$anchors$lower
+  reference_stress<-s0;reference_stress$anchors<-list(
+    lower=s0$anchors$lower-.10*width-.8*apply(s0$radius,1,max),
+    upper=s0$anchors$upper+.10*width+.8*apply(s0$radius,1,max))
+  ref_stress<-ev(reference_stress);stress<-stress_inputs<-list();new_sheets<-list()
+  get_matrix<-function(d,name) {
+    key<-paste(d$criterion,d$supplier,sep=":")
+    expected<-as.vector(t(outer(criteria,ids,paste,sep=":")))
+    if(length(key)!=400||anyDuplicated(key)||!setequal(key,expected))stop("Incomplete design matrix.")
+    matrix(d[[name]][match(expected,key)],nrow=10,byrow=TRUE,dimnames=dimnames(s0$center))
+  }
+  matrix_frame<-function(A)data.frame(Criterion=rownames(A),A,check.names=FALSE,row.names=NULL)
+  for(t in 1:100) {
+    s<-sprintf("U%03d",t);d<-design[design$scenario==s,]
+    sev<-get_matrix(d,"severity");rm<-get_matrix(d,"radius_factor")
+    stopifnot(all(sev>=0&sev<=1),all(rm>=1&rm<=1.8))
+    y<-reference_stress;y$scenario<-s
+    y$center<-s0$center+ifelse(s0$orientation=="cost",1,-1)*.10*width*sev;y$radius<-s0$radius*rm
+    r<-ev(y);stress[[t]]<-c(list(scenario=s),top(y,r),list(severity_baseline_rho=rho(colMeans(sev),base$scores),Spearman=rho(ref_stress$scores,r$scores)))
+    if(t<=4) {
+      stress_inputs[[t]]<-y
+      for(name in c("Centers","Radii","Severity","RadiusFactors")) {
+        A<-switch(name,Centers=y$center,Radii=y$radius,Severity=sev,RadiusFactors=rm)
+        new_sheets[[paste0(s,"_",name)]]<-matrix_frame(A)
+      }
+      if(export_excel)fes_supp_workbook(fes_supp_case_sheets(y),file.path(output,"App_Compatible_Inputs",paste0(s,"_INPUT.xlsx")))
+    }
+  }
+  save("Independent_Shocks",stress)
+  save("Independent_Shock_Reference",list(c(list(scenario="S0_expanded_prospective_domain"),top(reference_stress,ref_stress))))
+  message("Computing 20 conflicting-criterion cases and 20,000 reference-weight comparisons")
+  design<-fes_supp_read_csv(file.path(input,"Conflicting_Design.csv.gz"))
+  reference_weights<-fes_supp_read_csv(file.path(input,"Conflicting_Reference_Weights.csv.gz"))
+  conflict_rows<-conflict_cor<-conflict_null<-conflict_scores<-list()
+  for(t in 1:20) {
+    s<-sprintf("C%02d",t);d<-design[design$scenario==s,];y<-s0;y$scenario<-s
+    y$center<-get_matrix(d,"center");y$radius<-get_matrix(d,"radius")
+    y$anchors<-list(lower=rep(0,10),upper=rep(1,10));r<-ev(y);crisp<-ev(y,alpha=1)
+    conflict_scores[[t]]<-data.frame(case=s,supplier=ids,interval_score=unname(r$scores),interval_rank=r$ranks,
+      crisp_score=unname(crisp$scores),crisp_rank=crisp$ranks,score_lower=r$score_lower,score_upper=r$score_upper,
+      rank_lower=r$rank_lower,rank_upper=r$rank_upper)
+    comparators<-fes_benchmarks(y,y$anchors)$values
+    for(method in names(comparators)) {
+      ss<-comparators[[method]]
+      # Complementary criterion pairs can produce constant TOPSIS closeness.
+      # Machine-precision perturbations do not define a meaningful ranking.
+      constant<-diff(range(ss))<=1e-12
+      conflict_rows[[length(conflict_rows)+1]]<-list(case=s,method=method,
+        leader=if(constant)NA_character_ else ids[which.max(ss)],
+        reference_leader=ids[which.max(r$scores)],
+        Spearman=if(constant)NA_real_ else rho(r$scores,ss),
+        Kendall=if(constant)NA_real_ else cor(r$scores,ss,method="kendall"))
+    }
+    V<-y$center;cost<-y$orientation=="cost";V[cost,]<-1-V[cost,]
+    for(j in 1:9)for(k in (j+1):10)conflict_cor[[length(conflict_cor)+1]]<-list(case=s,criterion1=criteria[j],criterion2=criteria[k],pearson=cor(V[j,],V[k,]))
+    conflict_null[[t]]<-weight_result(y,r,reference_weights[reference_weights$scenario==s,],"case")
+    new_sheets[[paste0(s,"_center")]]<-matrix_frame(y$center)
+    new_sheets[[paste0(s,"_radius")]]<-matrix_frame(y$radius)
+    if(export_excel)fes_supp_workbook(fes_supp_case_sheets(y),file.path(output,"App_Compatible_Inputs",paste0(s,"_INPUT.xlsx")))
+  }
+  save("Conflict_Benchmarks",conflict_rows);save("Conflict_Correlations",conflict_cor)
+  save("Conflict_Random_Weights",do.call(rbind,conflict_null));save("Conflict_Scores",do.call(rbind,conflict_scores))
+  decision<-list()
+  for(x in cases) {
+    r<-refs[[x$scenario]];i<-which.max(r$scores);accept<-r$score_lower[i]>max(r$score_upper[-i])
+    decision[[length(decision)+1]]<-list(scenario=x$scenario,point_action=paste("Select",ids[i]),
+      interval_action=if(accept)paste("Select",ids[i])else "Defer irreversible award; obtain additional evidence",
+      winner_lower=r$score_lower[i],largest_rival_upper=max(r$score_upper[-i]),S32_upper=r$score_upper[32],certified=accept)
+  }
+  save("Decision_Rule_Example",decision)
+  witness<-fes_supp_read_csv(file.path(input,"S2_Feasible_Reversal_Inputs.csv"))
+  preferences<-fes_supp_read_csv(file.path(input,"S2_Feasible_Reversal_Preferences.csv"))
+  x<-cases[[3]];y<-x;y$center<-get_matrix(witness,"realized_center");y$radius<-x$radius*0
+  y$subjective<-preferences$importance[match(criteria,preferences$criterion)];y$subjective_radius<-rep(0,10)
+  stopifnot(all(y$center>=x$center-.4*x$radius-1e-12),all(y$center<=x$center+.4*x$radius+1e-12),
+    all(y$subjective>=x$subjective-.4*x$subjective_radius-1e-12),all(y$subjective<=x$subjective+.4*x$subjective_radius+1e-12))
+  rr<-ev(y,alpha=1);stopifnot(ids[which.max(rr$scores)]=="S32")
+  save("S2_Feasible_Reversal_Inputs",witness);save("S2_Feasible_Reversal_Preferences",preferences)
+  save("S2_Feasible_Reversal_Scores",data.frame(draw=witness$draw[1],supplier=ids,score=unname(rr$scores),rank=rr$ranks))
+  save("Crisp_Interval_Decision",list(c(list(specification="Crisp core alpha 1"),top(x,ev(x,alpha=1))),
+    c(list(specification="Interval representative alpha .4"),top(x,ev(x,alpha=.4)))))
+  fes_supp_worked_example(file.path(input,"Worked_Example_INPUT.csv"),file.path(output,"Worked_Example"))
+  if(export_excel) {
+    new_sheets$Shock_Anchors<-data.frame(Criterion=criteria,Anchor_Lower=reference_stress$anchors$lower,Anchor_Upper=reference_stress$anchors$upper)
+    new_sheets$Conflict_Anchors<-data.frame(Criterion=criteria,Anchor_Lower=0,Anchor_Upper=1)
+    fes_supp_workbook(new_sheets,file.path(output,"New_Inputs.xlsx"))
+    sheets<-frames;names(sheets)<-substr(names(sheets),1,31)
+    fes_supp_workbook(sheets,file.path(output,"R2_Analysis.xlsx"))
+  }
+  counts<-function(x)paste(names(table(x)),as.integer(table(x)),sep="=",collapse="; ")
+  summary<-c("FES-MADM III supplementary results",
+    paste("Shifted-ratio leaders:",counts(frames$Shifted_Ratio$leader)),
+    paste("Independent-disruption leaders:",counts(frames$Independent_Shocks$leader)),
+    paste("Original random-weight draws:",nrow(frames$Random_Weight_Null)),
+    paste("Conflicting-case random-weight draws:",nrow(frames$Conflict_Random_Weights)))
+  writeLines(summary,file.path(output,"summary.txt"))
+  message(paste(summary,collapse="\n"),"\nResults: ",normalizePath(output,winslash="/"))
+  invisible(frames)
+}
+
+# Recompute every original scenario using the retained numerical input records.
+fes_run_original <- function(root=".",output=file.path(root,"results/reproduced"),export_excel=FALSE) {
+  input<-file.path(root,"supplementary/data")
+  if(export_excel&&!requireNamespace("openxlsx",quietly=TRUE))stop("Excel export requires openxlsx.")
+  summaries<-list()
+  for(s in paste0("S",0:4)) {
+    message("Original numerical study: ",s)
+    x<-fes_supp_case(input,s)
+    p<-fes_supp_read_csv(file.path(input,paste0(s,"_profiles.csv")))
+    if(!identical(names(p)[-1],rownames(x$center)))stop("Invalid preference-profile ordering.")
+    profiles<-lapply(seq_len(nrow(p)),function(i)as.numeric(unlist(p[i,-1,drop=FALSE],use.names=FALSE)))
+    names(profiles)<-as.character(p[[1]])
+    d<-fes_supp_read_csv(file.path(input,paste0(s,"_settings.csv")))
+    settings<-as.list(as.character(d$Value));names(settings)<-as.character(d$Parameter)
+    con<-gzfile(file.path(input,paste0(s,"_uniforms.bin.gz")),"rb")
+    values<-tryCatch(readBin(con,what="double",n=1000L*410L,size=8,endian="little"),finally=close(con))
+    if(length(values)!=1000L*410L)stop("The retained original simulation is incomplete.")
+    uniforms<-matrix(values,nrow=1000L,ncol=410L,byrow=TRUE)
+    study<-fes_suite(x,x$anchors,profiles,settings,alpha=.6,number_draws=1000L,
+      uniforms=uniforms,progress=function(text)message("  ",text))
+    case_output<-file.path(output,s)
+    for(name in names(study$data))fes_supp_write_csv(study$data[[name]],file.path(case_output,paste0(name,".csv")))
+    if(export_excel)fes_write_output(file.path(case_output,paste0("FESMADMIII_",s,"_Results.xlsx")),
+      study,list(x=x),alpha=.6,n_draws=1000L)
+    summaries[[s]]<-data.frame(scenario=s,leader=names(study$primary$scores)[which.max(study$primary$scores)],
+      score=max(study$primary$scores),draws=1000L)
+  }
+  fes_supp_write_csv(do.call(rbind,summaries),file.path(output,"Scenario_Summary.csv"))
+  message("Completed original S0-S4 study. Results: ",normalizePath(output,winslash="/"))
+  invisible(summaries)
+}
+
+# Batch mode does not construct the interactive interface or require its packages.
+.fes_args <- commandArgs(trailingOnly=TRUE)
+if(!interactive()&&"--original"%in%.fes_args) {
+  .fes_at<-match("--original",.fes_args)
+  .fes_root<-if(length(.fes_args)>.fes_at&&!startsWith(.fes_args[.fes_at+1],"--")) .fes_args[.fes_at+1] else "."
+  .fes_out<-if("--output"%in%.fes_args).fes_args[match("--output",.fes_args)+1]else file.path(.fes_root,"results/reproduced")
+  fes_run_original(.fes_root,.fes_out,export_excel="--excel"%in%.fes_args)
+  quit(save="no",status=0L)
+}
+if(!interactive()&&"--supplementary"%in%.fes_args) {
+  .fes_at<-match("--supplementary",.fes_args)
+  .fes_root<-if(length(.fes_args)>.fes_at&&!startsWith(.fes_args[.fes_at+1],"--")) .fes_args[.fes_at+1] else "."
+  .fes_out<-if("--output"%in%.fes_args).fes_args[match("--output",.fes_args)+1]else file.path(.fes_root,"supplementary/results")
+  fes_run_supplementary(.fes_root,.fes_out,export_excel="--excel"%in%.fes_args)
+  quit(save="no",status=0L)
+}
+
+
+if (!isTRUE(getOption("fes.application.library_only", FALSE))) {
 fes_application_ui <- shiny::fluidPage(
  shiny::tags$head(shiny::tags$meta(name="viewport",content="width=device-width, initial-scale=1"),
      shiny::tags$style(shiny::HTML(fes_styles)),shiny::tags$script(shiny::HTML(fes_js))),
@@ -1123,3 +1527,5 @@ shiny::runApp(
   host="127.0.0.1", port=NULL,
   launch.browser=fes_launch_window, quiet=TRUE
 )
+
+}
